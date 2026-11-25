@@ -1,330 +1,1230 @@
 
-/* =====================================
-   界線之外 Beyond the Line
-   第一版遊戲樣式
-===================================== */
+/* =========================================
+   界線之外 BEYOND THE LINE
+   日系懸疑視覺小說 UI
+   Version 1.0
+========================================= */
 
-/* ===== 1. 全域設定 ===== */
+
+/* 01. 全域色彩與基本設定 */
 
 :root {
-  --bg: #101c23;
-  --panel: #1d3038;
-  --primary: #a8dfc0;
-  --primary-hover: #7bcda1;
-  --text: #f3f6f5;
-  --muted: #b5c6c9;
-  --border: #45616a;
+  --bg: #0b1320;
+  --panel: #172535;
+  --primary: #a8dfce;
+  --gold: #e3cba0;
+  --text: #f0f3f6;
+  --muted: #9baebe;
+  --border: rgba(190, 220, 230, 0.22);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-
-  background: var(--bg);
-  color: var(--text);
-
-  font-family:
-    "Microsoft JhengHei",
-    "Noto Sans TC",
-    sans-serif;
-}
-
-/* 隱藏尚未開啟的遊戲畫面 */
 [hidden] {
   display: none !important;
 }
 
-/* ===== 2. 共用按鈕 ===== */
-
-button {
-  padding: 12px 24px;
-
-  background: var(--primary);
-  color: #10231d;
-
-  border: none;
-  border-radius: 8px;
-
-  font-size: 16px;
-  font-weight: bold;
-
-  cursor: pointer;
-  transition: 0.2s;
+html {
+  min-height: 100%;
+  color-scheme: dark;
 }
 
-button:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    "Noto Sans TC",
+    "Microsoft JhengHei",
+    sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
-/* ===== 3. 遊戲主選單 ===== */
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
 
-#main-menu {
+::selection {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.app-shell {
+  position: relative;
   min-height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+}
 
+.screen {
+  min-height: 100vh;
+  animation: fade-in 0.65s ease both;
+}
+
+
+/* 02. 背景顆粒與動畫 */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      #ffffff 3px
+    );
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* 03. 遊戲主選單 */
+
+.menu-screen {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-
-  gap: 20px;
-  padding: 24px;
-
-  text-align: center;
+  padding: 70px 10%;
+  overflow: hidden;
 
   background:
     linear-gradient(
-      rgba(10, 25, 32, 0.75),
-      rgba(10, 25, 32, 0.95)
+      90deg,
+      #0b1422 5%,
+      rgba(11, 20, 34, 0.9) 35%,
+      rgba(11, 20, 34, 0.15) 100%
     ),
-    #243d45;
+    radial-gradient(
+      ellipse at 80% 20%,
+      #34576c,
+      #152a40 40%,
+      #0b1422 80%
+    );
 }
 
-#main-menu h1 {
+.menu-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 580px;
+  animation: slide-up 0.9s ease both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: var(--primary);
+}
+
+.menu-kicker {
+  margin: 65px 0 15px;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 14px;
+}
+
+.game-logo {
   margin: 0;
+  font-family:
+    "Noto Serif TC",
+    "Songti TC",
+    "PMingLiU",
+    serif;
+  font-size: clamp(65px, 9vw, 125px);
+  font-weight: 500;
+  letter-spacing: 10px;
+  line-height: 1.2;
+  text-shadow: 0 0 35px rgba(170, 220, 210, 0.2);
+}
 
-  font-size: clamp(40px, 8vw, 72px);
-  letter-spacing: 8px;
-
+.game-logo span {
   color: var(--primary);
 }
 
-#main-menu p {
+.logo-english {
+  margin: 16px 0 30px;
+  font-size: 13px;
+  letter-spacing: 9px;
   color: var(--muted);
-  font-size: 17px;
-  line-height: 1.8;
 }
 
-#main-menu button {
-  width: min(280px, 100%);
+.menu-subtitle {
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 2px;
+  color: #c0cdd8;
 }
 
-/* ===== 4. 遊戲主畫面 ===== */
-
-#game-screen {
-  min-height: 100vh;
-
+.menu-actions {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  margin-top: 48px;
+  max-width: 350px;
 }
 
-#game-screen header {
+.action-btn {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-
+  justify-content: space-between;
   gap: 16px;
-  padding: 16px 24px;
+  min-height: 58px;
+  padding: 17px 22px;
 
-  background: #172930;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: rgba(24, 43, 57, 0.65);
+  backdrop-filter: blur(12px);
+
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-align: left;
+}
+
+.action-btn span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.action-btn:not(:disabled):hover {
+  background: rgba(168, 223, 206, 0.14);
+  border-color: var(--primary);
+  box-shadow: 0 0 25px rgba(168, 223, 206, 0.12);
+  transform: translateX(6px);
+}
+
+.action-primary {
+  border-color: var(--primary);
+  background:
+    linear-gradient(
+      110deg,
+      rgba(168, 223, 206, 0.23),
+      rgba(168, 223, 206, 0.06)
+    );
+}
+
+.menu-footnote {
+  margin-top: 45px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.vertical-caption {
+  position: absolute;
+  right: 25px;
+  bottom: 40px;
+  writing-mode: vertical-rl;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 5px;
+  font-size: 10px;
+}
+
+
+/* 04. 主選單夜間校園背景 */
+
+.menu-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.moon {
+  position: absolute;
+  top: 12%;
+  right: 17%;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: #e1e8e5;
+
+  box-shadow:
+    0 0 50px rgba(221, 240, 230, 0.3),
+    0 0 120px rgba(221, 240, 230, 0.18);
+}
+
+.building {
+  position: absolute;
+  bottom: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 30px,
+      rgba(0, 0, 0, 0.35) 31px,
+      rgba(0, 0, 0, 0.35) 46px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #142735 0px,
+      #142735 22px,
+      #40515a 23px,
+      #40515a 38px,
+      #142735 39px,
+      #142735 55px
+    );
+}
+
+.building-back {
+  right: 0;
+  width: 48%;
+  height: 48%;
+  opacity: 0.65;
+  transform: skewY(-4deg);
+}
+
+.building-front {
+  right: 20%;
+  width: 30%;
+  height: 32%;
+  filter: brightness(0.65);
+  transform: skewY(5deg);
+}
+
+.light-streak {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 45%,
+      rgba(190, 225, 240, 0.06) 49%,
+      transparent 55%
+    );
+}
+
+
+/* 05. 遊戲主要畫面 */
+
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #0d1723;
+}
+
+.game-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 28px;
+  min-height: 76px;
+
+  background: rgba(12, 22, 33, 0.96);
   border-bottom: 1px solid var(--border);
 }
 
-#chapter-title {
-  margin: 0;
-  font-size: 20px;
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 24px;
 }
 
-/* ===== 5. 場景區域 ===== */
+.icon-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: rgba(168, 223, 206, 0.1);
+}
 
-#scene {
+.chapter-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meta-label {
+  font-size: 9px;
+  color: var(--primary);
+  letter-spacing: 3px;
+}
+
+#chapter-title {
+  font-size: 16px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.small-button {
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.small-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+#evidence-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 2px 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #102329;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+
+/* 06. 劇情場景 */
+
+.scene {
   position: relative;
-
   flex: 1;
-  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 650px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 25%,
+      #3b4f62,
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #25394c,
+      #101a29 70%
+    );
+
+  transition: background 0.6s ease;
+}
+
+.scene-illustration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene-illustration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 
   background:
     linear-gradient(
-      180deg,
-      #29434d,
-      #14232d
+      0deg,
+      rgba(5, 10, 20, 0.85),
+      transparent 65%
     );
+}
+
+.scene-window {
+  position: absolute;
+  top: 6%;
+  right: 9%;
+  width: 38%;
+  height: 48%;
+  border: 12px solid #18242e;
+  background:
+    linear-gradient(
+      #1a324f,
+      #466274
+    );
+
+  box-shadow:
+    0 0 80px rgba(120, 180, 210, 0.15),
+    inset 0 0 25px rgba(0, 0, 0, 0.4);
 
   overflow: hidden;
 }
 
-#background {
+.scene-window::before,
+.scene-window::after {
+  content: "";
   position: absolute;
-  inset: 0;
-
-  background-size: cover;
-  background-position: center;
+  z-index: 3;
+  background: #18242e;
 }
 
-#character {
+.scene-window::before {
+  left: 50%;
+  width: 7px;
+  height: 100%;
+}
+
+.scene-window::after {
+  top: 50%;
+  width: 100%;
+  height: 7px;
+}
+
+.scene-moon {
+  position: absolute;
+  right: 15%;
+  top: 15%;
+  width: 60px;
+  height: 60px;
+  background: #dce8e7;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #b5d7e2;
+}
+
+.window-city {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  width: 100%;
+  height: 35%;
 
-  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #172838 0px,
+      #172838 20px,
+      #263c4c 21px,
+      #263c4c 30px
+    );
 
-  max-width: 100%;
-  max-height: 100%;
+  clip-path: polygon(
+    0 20%, 15% 20%, 15% 0,
+    35% 0, 35% 40%, 50% 40%,
+    50% 10%, 70% 10%, 70% 50%,
+    85% 50%, 85% 20%, 100% 20%,
+    100% 100%, 0 100%
+  );
 }
 
-/* ===== 6. 劇情對話框 ===== */
 
-#dialogue-box {
-  width: min(900px, 94%);
+/* 07. 宿舍桌面與角色剪影 */
 
-  margin: 20px auto 10px;
-  padding: 24px;
+.desk {
+  position: absolute;
+  bottom: 22%;
+  right: 4%;
+  width: 48%;
+  height: 35px;
 
-  background: var(--panel);
+  background: linear-gradient(
+    #5c5653,
+    #292b30
+  );
 
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+}
+
+.desk-lamp {
+  position: absolute;
+  bottom: 100%;
+  right: 15%;
+  width: 8px;
+  height: 120px;
+  background: #75838b;
+}
+
+.desk-lamp::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -30px;
+  width: 70px;
+  height: 35px;
+  border-radius: 50% 50% 10% 10%;
+  background: #c1b391;
+
+  box-shadow:
+    0 20px 65px rgba(255, 218, 155, 0.35);
+}
+
+.desk-phone {
+  position: absolute;
+  bottom: 100%;
+  left: 25%;
+  width: 32px;
+  height: 58px;
+  border: 4px solid #10161d;
+  border-radius: 6px;
+  background: #a5d5d9;
+  transform: rotate(-12deg);
+  box-shadow: 0 0 25px rgba(130, 220, 230, 0.3);
+}
+
+.character-silhouette {
+  position: absolute;
+  left: 25%;
+  bottom: 14%;
+  width: 220px;
+  height: 440px;
+  filter: drop-shadow(0 0 30px rgba(120, 170, 190, 0.15));
+}
+
+.character-head {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 135px;
+  border-radius: 48% 48% 42% 42%;
+  background: linear-gradient(
+    120deg,
+    #344653,
+    #131d2a
+  );
+}
+
+.character-body {
+  position: absolute;
+  top: 120px;
+  width: 100%;
+  height: 320px;
+  border-radius: 45% 45% 5% 5%;
+  background: linear-gradient(
+    120deg,
+    #344653,
+    #101a26
+  );
+}
+
+
+/* 08. 場景地點與時間 */
+
+.scene-caption {
+  position: absolute;
+  z-index: 5;
+  top: 25px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+
+  border-left: 2px solid var(--primary);
+  background: rgba(9, 18, 28, 0.65);
+  backdrop-filter: blur(10px);
+
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+#time-label {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+
+/* 09. 日系視覺小說對話框 */
+
+.dialogue-area {
+  position: relative;
+  z-index: 6;
+  width: min(1100px, 92%);
+  margin: 100px auto 35px;
+}
+
+.dialogue-card {
+  position: relative;
+  min-height: 190px;
+  padding: 40px 35px 48px;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(12, 24, 37, 0.95),
+      rgba(20, 37, 49, 0.87)
+    );
+
+  backdrop-filter: blur(18px);
   border: 1px solid var(--border);
-  border-radius: 12px;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
 }
 
-#speaker-name {
-  margin: 0 0 12px;
+.dialogue-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 70px;
+  height: 2px;
+  background: var(--gold);
+}
 
+.speaker-tag {
+  position: absolute;
+  top: -23px;
+  left: 24px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 145px;
+  padding: 12px 24px;
+
+  border: 1px solid var(--primary);
+  background: #1d3642;
   color: var(--primary);
-  font-size: 20px;
+
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.speaker-diamond {
+  color: var(--gold);
 }
 
 #dialogue-text {
   margin: 0;
-
-  font-size: 18px;
-  line-height: 1.9;
+  color: #edf2f5;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 2;
+  letter-spacing: 1.5px;
+  white-space: pre-wrap;
 }
 
-/* ===== 7. 劇情選項 ===== */
+.next-button {
+  position: absolute;
+  right: 22px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
-#choices {
-  width: min(900px, 94%);
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
 
-  margin: 10px auto 30px;
+  color: var(--primary);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
 
+.next-button span {
+  font-size: 23px;
+  animation: floating 1.6s ease infinite;
+}
+
+.next-button:hover {
+  color: var(--gold);
+}
+
+
+/* 10. 劇情選項 */
+
+.choice-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-
-  gap: 12px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-#choices button {
+.choice-list:empty {
+  display: none;
+}
+
+.choice-list button {
+  position: relative;
   width: 100%;
-  max-width: 600px;
-
-  text-align: left;
-
-  background: #29434a;
-  color: white;
+  min-height: 55px;
+  padding: 15px 24px 15px 48px;
 
   border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(20, 37, 49, 0.94);
+  backdrop-filter: blur(12px);
+
+  text-align: left;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  line-height: 1.7;
+
+  animation: slide-up 0.35s ease both;
 }
 
-#choices button:hover {
-  background: #365b5a;
-  border-color: var(--primary);
-}
-
-/* ===== 8. 證據欄 ===== */
-
-#evidence-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-
-  width: min(400px, 100%);
-  height: 100vh;
-
-  padding: 30px 24px;
-
-  background: #1b3037;
-  border-left: 2px solid var(--primary);
-
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
-
-  z-index: 100;
-
-  overflow-y: auto;
-}
-
-#evidence-panel h2 {
+.choice-list button::before {
+  content: "◇";
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--primary);
 }
 
-#evidence-list {
-  padding-left: 20px;
+.choice-list button:hover {
+  border-color: var(--primary);
+  background: #294b53;
+  box-shadow: 0 0 20px rgba(168, 223, 206, 0.12);
+  transform: translateX(5px);
+}
+
+.choice-list button:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.choice-list button:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+
+/* 11. 遊戲底部資訊 */
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 28px;
+
+  border-top: 1px solid var(--border);
+  background: #0c1520;
+
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+
+/* 12. 遊戲說明頁面 */
+
+.info-screen {
+  display: grid;
+  place-items: center;
+  padding: 45px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #294653,
+      transparent 65%
+    ),
+    #0b1422;
+}
+
+.info-card {
+  width: min(850px, 100%);
+  padding: 50px;
+
+  background: rgba(20, 35, 48, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.info-card h2 {
+  margin: 20px 0;
+  font-family: "Noto Serif TC", serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: 6px;
+}
+
+.info-card p {
+  line-height: 1.9;
+  color: #bfcdd7;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 35px 0;
+}
+
+.info-grid > div {
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 4px;
+}
+
+.info-grid b {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+.info-grid p {
+  font-size: 13px;
+}
+
+.disclaimer {
+  padding: 16px;
+  border-left: 2px solid var(--gold);
+  background: rgba(227, 203, 160, 0.05);
+  font-size: 12px;
+}
+
+.info-card .action-btn {
+  margin-top: 30px;
+  width: 100%;
+}
+
+
+/* 13. 案件檔案與證據面板 */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 8, 15, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.evidence-drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(470px, 100%);
+  height: 100%;
+  padding: 30px;
+
+  background:
+    linear-gradient(
+      150deg,
+      #203743,
+      #111d2a 60%
+    );
+
+  border-left: 1px solid var(--border);
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.4);
+
+  overflow-y: auto;
+  animation: drawer-in 0.3s ease both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-heading h2 {
+  margin: 12px 0;
+  font-size: 30px;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+
+.drawer-intro {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0;
+  margin: 25px 0;
+  list-style: none;
+}
+
+.evidence-list li {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
   line-height: 1.8;
 }
 
-#close-evidence-btn {
-  margin-top: 20px;
+.evidence-list li:hover {
+  background: rgba(168, 223, 206, 0.07);
 }
 
-/* ===== 9. 遊戲說明 ===== */
+.evidence-list strong,
+.evidence-list h3 {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 16px;
+}
 
-#about-screen {
-  min-height: 100vh;
+.evidence-list p {
+  margin: 8px 0 0;
+  color: #bfcdd7;
+  font-size: 13px;
+}
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.drawer-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
 
-  padding: 30px;
 
+/* 14. 系統通知 */
+
+.toast {
+  position: fixed;
+  z-index: 80;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: max-content;
+  max-width: 90%;
+  padding: 15px 25px;
+
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  background: #1d3842;
+  color: var(--primary);
+
+  font-size: 14px;
+  letter-spacing: 1px;
+  box-shadow: var(--shadow);
   text-align: center;
 }
 
-#about-screen h2 {
-  color: var(--primary);
-  font-size: 32px;
-}
 
-#about-screen p {
-  max-width: 650px;
+/* 15. 手機與平板適應 */
 
-  font-size: 18px;
-  line-height: 1.9;
+@media (max-width: 768px) {
 
-  color: var(--muted);
-}
-
-/* ===== 10. 手機版調整 ===== */
-
-@media (max-width: 600px) {
-
-  #main-menu h1 {
-    letter-spacing: 4px;
+  .menu-screen {
+    padding: 45px 7%;
   }
 
-  #game-screen header {
+  .game-logo {
+    font-size: clamp(48px, 13vw, 90px);
+    letter-spacing: 5px;
+  }
+
+  .logo-english {
+    font-size: 11px;
+    letter-spacing: 5px;
+  }
+
+  .menu-kicker {
+    margin-top: 45px;
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .menu-actions {
+    max-width: 100%;
+  }
+
+  .menu-subtitle {
+    font-size: 13px;
+  }
+
+  .moon {
+    right: 10%;
+    width: 85px;
+    height: 85px;
+  }
+
+  .vertical-caption {
+    display: none;
+  }
+
+  .game-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
     padding: 12px;
   }
 
+  .chapter-meta {
+    flex: 1;
+  }
+
   #chapter-title {
-    font-size: 16px;
+    font-size: 13px;
   }
 
-  #scene {
-    min-height: 220px;
+  .topbar-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
   }
 
-  #dialogue-box {
-    padding: 18px;
+  .small-button {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .scene {
+    min-height: 580px;
+  }
+
+  .scene-window {
+    width: 55%;
+    right: 5%;
+  }
+
+  .character-silhouette {
+    left: 8%;
+    width: 160px;
+    height: 340px;
+  }
+
+  .character-head {
+    height: 100px;
+  }
+
+  .character-body {
+    top: 90px;
+    height: 250px;
+  }
+
+  .scene-caption {
+    top: 18px;
+    left: 15px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .dialogue-area {
+    width: 94%;
+    margin-bottom: 20px;
+  }
+
+  .dialogue-card {
+    min-height: 170px;
+    padding: 35px 20px 45px;
+  }
+
+  .speaker-tag {
+    left: 12px;
+    font-size: 13px;
+    padding: 10px 18px;
   }
 
   #dialogue-text {
     font-size: 16px;
+    line-height: 1.9;
   }
 
-  #choices button {
-    font-size: 15px;
+  .choice-list button {
+    font-size: 14px;
   }
+
+  .game-footer {
+    padding: 12px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .info-card {
+    padding: 25px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evidence-drawer {
+    padding: 22px;
+  }
+
+}
+
+
+/* 16. 減少動畫的無障礙設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
 }
