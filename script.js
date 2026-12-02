@@ -1,8 +1,8 @@
 
 /* =========================================
    界線之外 BEYOND THE LINE
-   Visual Novel Game Engine
-   Version 1.0
+   Visual Novel Engine
+   Version 2.0
 ========================================= */
 
 "use strict";
@@ -13,214 +13,405 @@
 ========================================= */
 
 const CONFIG = {
-  gameName: "界線之外",
-  version: "1.0",
-  typingSpeed: 35,
-  saveKey: "beyond_the_line_v1",
-  startScene: "start"
+
+  saveKey: "beyond_the_line_save_v2",
+
+  textSpeed: 35,
+
+  startScene: "start",
+
+  characterPath: "images/characters/",
+
+  backgroundPath: "images/backgrounds/"
+
 };
 
 
 /* =========================================
-   02. 證據資料庫
-   未來可在這裡新增證據
+   02. 角色資料庫
 ========================================= */
 
-const evidenceData = {
+const CHARACTERS = {
+
+  lin_yuan: {
+
+    name: "林予安",
+
+    color: "#bca0e3",
+
+    defaultOutfit: "outfit_01",
+
+    defaultExpression: "neutral",
+
+    outfits: {
+
+      outfit_01: "紫色大學T",
+
+      outfit_02: "米白色針織毛衣",
+
+      outfit_03: "黑色連帽大學T",
+
+      outfit_04: "淡紫色針織外套",
+
+      outfit_05: "深藍色長袖襯衫"
+
+    }
+
+  }
+
+  // 未來其他角色新增在這裡
+
+};
+
+
+/* =========================================
+   03. 表情資料庫
+========================================= */
+
+const EXPRESSIONS = {
+
+  neutral: "普通",
+
+  angry: "生氣",
+
+  sad: "難過",
+
+  scared: "害怕",
+
+  happy: "開心",
+
+  serious: "嚴肅",
+
+  surprised: "驚訝",
+
+  anxious: "不安",
+
+  excited: "興奮"
+
+};
+
+
+/* =========================================
+   04. 證據資料庫
+========================================= */
+
+const EVIDENCE = {
 
   messages: {
-    name: "訊息紀錄",
-    type: "數位紀錄",
-    description:
-      "林予安曾明確表達不希望繼續聯絡，但之後仍收到多次訊息。這些紀錄有助於釐清事件經過。"
-  },
 
-  timeline: {
-    name: "事件時間軸",
-    type: "事件紀錄",
+    title: "訊息紀錄",
+
     description:
-      "整理近期事件的日期、時間及相關情況，協助釐清行為是否具有反覆或持續的特徵。"
+      "林予安保存了收到的訊息，以及自己曾經表達拒絕的紀錄。"
+
   },
 
   witness: {
-    name: "朋友的說法",
-    type: "人物陳述",
+
+    title: "朋友的陳述",
+
     description:
-      "朋友表示，林予安近期因為持續收到不希望接收的訊息，而對日常生活感到不安。"
+      "朋友表示林予安曾向她提及持續收到不希望接收的訊息。"
+
   },
 
-  impact: {
-    name: "生活影響紀錄",
-    type: "生活紀錄",
+  timeline: {
+
+    title: "事件時間軸",
+
     description:
-      "林予安表示，近期事件已影響自己的情緒、學習與日常生活安排。"
+      "整理事件發生的日期、相關紀錄與對日常生活造成的影響。"
+
   }
 
 };
 
 
 /* =========================================
-   03. 遊戲劇情資料庫
+   05. 劇情資料庫
 
-   chapter：章節名稱
-   location：場景地點
-   time：時間
-   speaker：說話角色
-   lines：對話內容
-   choices：玩家選項
-   next：下一個劇情
-   evidence：取得的證據
-
-   未來修改劇情主要修改這個區域
+   未來正式劇情主要修改這裡。
 ========================================= */
 
-const scenes = {
+const STORY = {
 
-  /* 第一章：故事開始 */
+  /* -------------------------------------
+     第一章：開場
+  ------------------------------------- */
 
   start: {
 
     chapter: "第一章・未讀訊息",
+
     location: "學生宿舍",
+
     time: "21:08",
-    speaker: "旁白",
+
+    background: null,
 
     lines: [
-      "夜色逐漸籠罩校園，宿舍裡只剩下書桌上的檯燈還亮著。",
-      "林予安正在準備明天的課程。",
-      "突然，放在桌上的手機再次亮起。",
-      "螢幕上出現了一個熟悉的名字。"
-    ],
-
-    next: "opening"
-
-  },
-
-
-  opening: {
-
-    chapter: "第一章・未讀訊息",
-    location: "學生宿舍",
-    time: "21:09",
-    speaker: "林予安",
-
-    lines: [
-      "怎麼又是他……",
-      "我明明已經說過，不希望再收到他的訊息。",
-      "到底該怎麼辦才好？"
-    ],
-
-    choices: [
 
       {
-        text: "查看訊息並保留紀錄",
-        next: "message",
-        evidence: "messages"
+
+        speaker: "旁白",
+
+        clearCharacters: true,
+
+        text:
+          "夜晚的校園逐漸安靜下來。"
+
       },
 
       {
-        text: "先找信任的朋友討論",
-        next: "friend"
+
+        character: "lin_yuan",
+
+        outfit: "outfit_01",
+
+        expression: "neutral",
+
+        position: "center",
+
+        text:
+          "今天的課程終於結束了。"
+
       },
 
       {
-        text: "暫時放下手機，讓自己休息",
-        next: "rest"
+
+        character: "lin_yuan",
+
+        expression: "happy",
+
+        text:
+          "總算可以好好休息一下了。"
+
+      },
+
+      {
+
+        speaker: "旁白",
+
+        text:
+          "就在這時，桌上的手機突然亮了起來。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "surprised",
+
+        effect: "surprised",
+
+        text:
+          "嗯？這麼晚了，會是誰？"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "anxious",
+
+        text:
+          "又是這個人……"
+
       }
 
-    ]
+    ],
+
+    next: "message"
 
   },
 
+
+  /* -------------------------------------
+     第二段：訊息
+  ------------------------------------- */
 
   message: {
 
     chapter: "第一章・未讀訊息",
+
     location: "學生宿舍",
-    time: "21:12",
-    speaker: "旁白",
+
+    time: "21:10",
+
+    background: null,
 
     lines: [
-      "林予安查看了先前的對話紀錄。",
-      "紀錄顯示，林予安曾明確表達不希望對方繼續聯絡。",
-      "然而，在那之後，訊息仍然多次出現。",
-      "林予安決定保留相關紀錄，以便日後釐清事件。"
+
+      {
+
+        character: "lin_yuan",
+
+        outfit: "outfit_01",
+
+        expression: "serious",
+
+        position: "center",
+
+        text:
+          "我之前明明已經說過，不希望再收到這些訊息。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "angry",
+
+        text:
+          "為什麼還是不願意尊重我的決定？"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "sad",
+
+        text:
+          "這幾天，我一直不知道該怎麼處理。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "scared",
+
+        text:
+          "每次手機響起，我都會有點緊張……"
+
+      }
+
     ],
 
-    next: "friend"
+    choices: [
+
+      {
+
+        text: "保存訊息紀錄",
+
+        evidence: ["messages"],
+
+        next: "friend"
+
+      },
+
+      {
+
+        text: "先找信任的朋友商量",
+
+        next: "friend"
+
+      }
+
+    ]
 
   },
 
 
-  rest: {
-
-    chapter: "第一章・未讀訊息",
-    location: "學生宿舍",
-    time: "21:20",
-    speaker: "林予安",
-
-    lines: [
-      "我現在有點累，想先休息一下。",
-      "或許我不需要獨自處理這件事。",
-      "明天找個信任的人聊聊吧。"
-    ],
-
-    next: "friend"
-
-  },
-
-
-  /* 第二章：朋友視角 */
+  /* -------------------------------------
+     第三段：朋友
+  ------------------------------------- */
 
   friend: {
 
     chapter: "第二章・另一種視角",
-    location: "校園休息區",
-    time: "12:30",
-    speaker: "陳以晴",
+
+    location: "校園交誼廳",
+
+    time: "隔日 12:30",
+
+    background: null,
 
     lines: [
-      "予安，你最近是不是遇到了什麼事情？",
-      "如果你願意，可以慢慢告訴我。",
-      "我們也可以一起想想，有哪些資源能夠提供協助。"
-    ],
 
-    next: "friendReply"
+      {
 
-  },
+        character: "lin_yuan",
 
+        outfit: "outfit_02",
 
-  friendReply: {
+        expression: "anxious",
 
-    chapter: "第二章・另一種視角",
-    location: "校園休息區",
-    time: "12:35",
-    speaker: "林予安",
+        position: "left",
 
-    lines: [
-      "最近一直收到我不希望接收的訊息。",
-      "我已經表達過拒絕，但情況還是沒有改善。",
-      "這件事情也開始影響我的生活。"
+        text:
+          "其實……我有一件事情想跟你說。"
+
+      },
+
+      {
+
+        speaker: "陳以晴",
+
+        text:
+          "怎麼了？你可以慢慢說。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "sad",
+
+        text:
+          "最近一直有人傳訊息給我，我已經拒絕過了，但情況還是沒有改善。"
+
+      },
+
+      {
+
+        speaker: "陳以晴",
+
+        text:
+          "你的感受和界線都值得被尊重。我們可以一起想想有哪些求助方式。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        expression: "happy",
+
+        text:
+          "謝謝你願意聽我說。"
+
+      }
+
     ],
 
     choices: [
 
       {
-        text: "整理事件發生的時間與經過",
-        next: "record",
-        evidence: "timeline"
+
+        text: "整理朋友的陳述",
+
+        evidence: ["witness"],
+
+        next: "investigation"
+
       },
 
       {
-        text: "整理朋友所知道的相關情況",
-        next: "witnessScene",
-        evidence: "witness"
-      },
 
-      {
-        text: "了解事件對日常生活的影響",
-        next: "impactScene",
-        evidence: "impact"
+        text: "整理事件發生的經過",
+
+        evidence: ["timeline"],
+
+        next: "investigation"
+
       }
 
     ]
@@ -228,113 +419,70 @@ const scenes = {
   },
 
 
-  record: {
-
-    chapter: "第二章・另一種視角",
-    location: "校園休息區",
-    time: "12:45",
-    speaker: "旁白",
-
-    lines: [
-      "兩人開始整理近期發生的事件。",
-      "透過時間軸，可以更清楚地理解事件之間的關聯。",
-      "但這些資料仍需要與其他事實一起判斷。"
-    ],
-
-    next: "investigation"
-
-  },
-
-
-  witnessScene: {
-
-    chapter: "第二章・另一種視角",
-    location: "校園休息區",
-    time: "12:45",
-    speaker: "陳以晴",
-
-    lines: [
-      "我注意到你最近常常因為這件事情而分心。",
-      "如果你需要，我可以陪你尋求協助。",
-      "不過，我們還是要區分親眼看到的事實與自己的推測。"
-    ],
-
-    next: "investigation"
-
-  },
-
-
-  impactScene: {
-
-    chapter: "第二章・另一種視角",
-    location: "校園休息區",
-    time: "12:45",
-    speaker: "林予安",
-
-    lines: [
-      "最近我很難專心準備課業。",
-      "有時候收到通知，也會感到不安。",
-      "我希望自己的生活可以恢復平靜。"
-    ],
-
-    next: "investigation"
-
-  },
-
-
-  /* 第三章：案件調查 */
+  /* -------------------------------------
+     第四段：案件整理
+  ------------------------------------- */
 
   investigation: {
 
-    chapter: "第三章・拼湊真相",
-    location: "案件分析室",
-    time: "14:00",
-    speaker: "系統",
+    chapter: "第三章・界線",
+
+    location: "校園",
+
+    time: "14:20",
+
+    background: null,
 
     lines: [
-      "目前已取得部分案件資料。",
-      "請透過案件檔案，檢視已知事實與尚待釐清的問題。",
-      "證據可以協助理解事件，但不代表已經得出法律結論。"
+
+      {
+
+        speaker: "旁白",
+
+        clearCharacters: true,
+
+        text:
+          "理解一個事件，需要區分已知事實、個人感受，以及尚待確認的資訊。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        outfit: "outfit_03",
+
+        expression: "serious",
+
+        position: "center",
+
+        text:
+          "我想先把事情整理清楚，再尋求適當的協助。"
+
+      }
+
     ],
 
     choices: [
 
       {
-        text: "補充整理訊息紀錄",
-        next: "investigation",
-        evidence: "messages",
-        onlyIfMissing: "messages"
-      },
 
-      {
-        text: "補充整理事件時間軸",
-        next: "investigation",
-        evidence: "timeline",
-        onlyIfMissing: "timeline"
-      },
+        text: "整理完整的事件時間軸",
 
-      {
-        text: "補充整理朋友的說法",
-        next: "investigation",
-        evidence: "witness",
-        onlyIfMissing: "witness"
-      },
+        evidence: ["timeline"],
 
-      {
-        text: "補充整理生活影響紀錄",
-        next: "investigation",
-        evidence: "impact",
-        onlyIfMissing: "impact"
-      },
-
-      {
-        text: "開啟案件檔案",
-        action: "evidence"
-      },
-
-      {
-        text: "進入法律分析",
         next: "analysis"
+
+      },
+
+      {
+
+        text: "補充訊息紀錄",
+
+        evidence: ["messages"],
+
+        next: "analysis"
+
       }
 
     ]
@@ -342,35 +490,51 @@ const scenes = {
   },
 
 
-  /* 第四章：法律推理 */
+  /* -------------------------------------
+     第五段：法律思辨
+  ------------------------------------- */
 
   analysis: {
 
-    chapter: "第四章・界線與法律",
-    location: "案件分析室",
-    time: "14:30",
-    speaker: "系統",
+    chapter: "第四章・真相與界線",
+
+    location: "案件分析",
+
+    time: "15:00",
+
+    background: null,
 
     lines: [
-      "根據目前掌握的資訊，你認為應該如何判斷這起事件？",
-      "請注意：令人不舒服的行為，不一定直接符合特定犯罪的全部法律要件。"
+
+      {
+
+        speaker: "旁白",
+
+        clearCharacters: true,
+
+        text:
+          "令人不舒服的行為，是否一定符合跟蹤騷擾防制法的法律要件？"
+
+      }
+
     ],
 
     choices: [
 
       {
-        text: "檢視相關法律要件，並確認是否仍有事實需要釐清",
-        next: "legalExplanation"
+
+        text: "應依具體事實及法律要件判斷",
+
+        next: "goodEnding"
+
       },
 
       {
-        text: "只憑收到不希望接收的訊息，就認定一定構成犯罪",
+
+        text: "只要收到不喜歡的訊息，就一定成立",
+
         next: "reviewEnding"
-      },
 
-      {
-        text: "返回案件調查，重新檢視資訊",
-        next: "investigation"
       }
 
     ]
@@ -378,139 +542,135 @@ const scenes = {
   },
 
 
-  legalExplanation: {
-
-    chapter: "第四章・界線與法律",
-    location: "案件分析室",
-    time: "14:35",
-    speaker: "法律知識",
-
-    lines: [
-      "法律判斷需要檢視具體事實，而不能只依靠單一線索。",
-      "以跟蹤騷擾防制法為例，原則上需要檢視行為是否反覆或持續、是否違反他人意願，以及是否與性或性別有關。",
-      "也需要檢視行為類型，以及是否使人心生畏怖，足以影響日常生活或社會活動。",
-      "即使目前無法確定法律要件是否全部成立，當事人仍然可以尋求適當的支持與協助。"
-    ],
-
-    choices: [
-
-      {
-        text: "完成案件分析",
-        action: "evaluate"
-      },
-
-      {
-        text: "返回案件調查",
-        next: "investigation"
-      }
-
-    ]
-
-  },
-
-
-  /* 結局一 */
+  /* -------------------------------------
+     結局一
+  ------------------------------------- */
 
   goodEnding: {
 
-    chapter: "結局・理解界線",
+    chapter: "ENDING・理解界線",
+
     location: "校園",
-    time: "17:30",
-    speaker: "旁白",
+
+    time: "數日後",
+
+    background: null,
 
     lines: [
-      "你整理了多項案件資料，也理解了法律判斷需要考量的不同因素。",
-      "你沒有急著下結論，而是尊重當事人的感受，並辨識仍需要釐清的事實。",
-      "真正的理解，始於對他人界線的尊重。",
-      "—— ENDING 01：理解界線 ——"
-    ],
-
-    choices: [
 
       {
-        text: "查看本次蒐集的證據",
-        action: "evidence"
+
+        speaker: "旁白",
+
+        clearCharacters: true,
+
+        text:
+          "法律上的判斷，需要建立在具體事實與相關法律要件之上。"
+
       },
 
       {
-        text: "重新開始遊戲",
-        action: "restart"
+
+        character: "lin_yuan",
+
+        outfit: "outfit_04",
+
+        expression: "happy",
+
+        position: "center",
+
+        text:
+          "原來，我可以尋求協助，也可以清楚表達自己的界線。"
+
       },
 
       {
-        text: "返回主選單",
-        action: "menu"
+
+        character: "lin_yuan",
+
+        expression: "excited",
+
+        text:
+          "希望更多人也能理解尊重界線的重要性！"
+
+      },
+
+      {
+
+        speaker: "旁白",
+
+        text:
+          "每一條界線，都有值得被聽見的故事。"
+
       }
 
-    ]
+    ],
+
+    ending: true
 
   },
 
 
-  /* 結局二 */
-
-  incompleteEnding: {
-
-    chapter: "結局・尚待拼湊的真相",
-    location: "案件分析室",
-    time: "17:30",
-    speaker: "旁白",
-
-    lines: [
-      "你已經理解法律判斷的重要原則。",
-      "不過，目前掌握的案件資訊仍然有限。",
-      "有些問題需要更多資料才能進一步釐清。",
-      "—— ENDING 02：尚待拼湊的真相 ——"
-    ],
-
-    choices: [
-
-      {
-        text: "繼續調查案件",
-        next: "investigation"
-      },
-
-      {
-        text: "返回主選單",
-        action: "menu"
-      }
-
-    ]
-
-  },
-
-
-  /* 結局三 */
+  /* -------------------------------------
+     結局二：重新思考
+  ------------------------------------- */
 
   reviewEnding: {
 
-    chapter: "結局・重新思考",
-    location: "案件分析室",
-    time: "17:30",
-    speaker: "系統",
+    chapter: "ENDING・重新思考",
+
+    location: "案件分析",
+
+    time: "—",
+
+    background: null,
 
     lines: [
-      "你做出了初步判斷。",
-      "但是，單一事實通常不足以直接確認特定犯罪是否成立。",
-      "試著重新檢視法律要件，以及目前掌握的案件資訊。",
-      "—— ENDING 03：重新思考 ——"
+
+      {
+
+        speaker: "旁白",
+
+        clearCharacters: true,
+
+        text:
+          "感到不舒服值得被重視，但法律上的成立與否，仍須依具體事實及法定要件判斷。"
+
+      },
+
+      {
+
+        character: "lin_yuan",
+
+        outfit: "outfit_05",
+
+        expression: "serious",
+
+        position: "center",
+
+        text:
+          "看來，我們還需要更仔細地理解法律。"
+
+      }
+
     ],
 
     choices: [
 
       {
-        text: "重新進行法律分析",
+
+        text: "重新進行案件分析",
+
         next: "analysis"
+
       },
 
       {
-        text: "返回案件調查",
-        next: "investigation"
-      },
 
-      {
         text: "返回主選單",
-        action: "menu"
+
+        action: "home"
+
       }
 
     ]
@@ -521,198 +681,586 @@ const scenes = {
 
 
 /* =========================================
-   04. 遊戲狀態
-========================================= */
-
-let state = {
-  currentScene: CONFIG.startScene,
-  lineIndex: 0,
-  evidence: [],
-  history: [],
-  finished: false
-};
-
-let typingTimer = null;
-let toastTimer = null;
-let isTyping = false;
-let currentFullText = "";
-let previousFocus = null;
-
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-
-/* =========================================
-   05. 取得 HTML 元素
+   06. 取得 HTML 元素
 ========================================= */
 
 const $ = (id) => document.getElementById(id);
 
-const mainMenu = $("main-menu");
-const gameScreen = $("game-screen");
-const aboutScreen = $("about-screen");
+const DOM = {
 
-const chapterTitle = $("chapter-title");
-const speakerName = $("speaker-name");
-const dialogueText = $("dialogue-text");
+  menu: $("main-menu"),
 
-const locationLabel = $("location-label");
-const timeLabel = $("time-label");
-const sceneProgress = $("scene-progress");
+  game: $("game-screen"),
 
-const choicesContainer = $("choices");
-const nextButton = $("next-btn");
+  about: $("about-screen"),
 
-const evidencePanel = $("evidence-panel");
-const evidenceList = $("evidence-list");
-const evidenceCount = $("evidence-count");
+  startBtn: $("start-btn"),
 
-const continueButton = $("continue-btn");
-const toast = $("toast");
+  continueBtn: $("continue-btn"),
+
+  aboutBtn: $("about-btn"),
+
+  homeBtn: $("home-btn"),
+
+  backMenuBtn: $("back-menu-btn"),
+
+  saveBtn: $("save-btn"),
+
+  evidenceBtn: $("evidence-btn"),
+
+  closeEvidenceBtn: $("close-evidence-btn"),
+
+  evidencePanel: $("evidence-panel"),
+
+  evidenceList: $("evidence-list"),
+
+  evidenceCount: $("evidence-count"),
+
+  chapterTitle: $("chapter-title"),
+
+  locationLabel: $("location-label"),
+
+  timeLabel: $("time-label"),
+
+  speakerName: $("speaker-name"),
+
+  speakerTag: document.querySelector(".speaker-tag"),
+
+  dialogueText: $("dialogue-text"),
+
+  nextBtn: $("next-btn"),
+
+  choices: $("choices"),
+
+  progress: $("scene-progress"),
+
+  background: $("scene-background"),
+
+  defaultScene: $("default-scene"),
+
+  toast: $("toast")
+
+};
 
 
 /* =========================================
-   06. 畫面切換
+   07. 遊戲狀態
+========================================= */
+
+let state = {
+
+  scene: CONFIG.startScene,
+
+  lineIndex: 0,
+
+  evidence: [],
+
+  characters: {}
+
+};
+
+let typingTimer = null;
+
+let toastTimer = null;
+
+let isTyping = false;
+
+let fullText = "";
+
+let lineToken = 0;
+
+let currentScreen = "menu";
+
+const POSITIONS = ["left", "center", "right"];
+
+
+/* =========================================
+   08. 畫面切換
 ========================================= */
 
 function showScreen(screen) {
 
-  stopTyping();
+  currentScreen = screen;
 
-  evidencePanel.hidden = true;
+  DOM.menu.hidden = screen !== "menu";
 
-  [mainMenu, gameScreen, aboutScreen]
-    .forEach((item) => {
-      item.hidden = true;
-    });
+  DOM.game.hidden = screen !== "game";
 
-  screen.hidden = false;
+  DOM.about.hidden = screen !== "about";
 
-  if (screen === mainMenu) {
-    updateContinueButton();
+  if (screen !== "game") {
+
+    stopTyping();
+
+    closeEvidence();
+
+    lineToken++;
+
   }
 
 }
 
 
 /* =========================================
-   07. 開始新遊戲
+   09. 角色立繪路徑
 ========================================= */
 
-function startGame() {
+function getSpritePath(character, outfit, expression) {
 
-  state = {
-    currentScene: CONFIG.startScene,
-    lineIndex: 0,
-    evidence: [],
-    history: [],
-    finished: false
-  };
+  return (
 
-  showScreen(gameScreen);
+    CONFIG.characterPath +
 
-  showScene(CONFIG.startScene);
+    character + "/" +
 
-  showToast("新的故事開始了");
+    outfit + "/" +
+
+    expression + ".png"
+
+  );
 
 }
 
 
-function confirmNewGame() {
+/* =========================================
+   10. 安全載入角色圖片
+========================================= */
 
-  if (hasSave()) {
+function loadSprite(img, character, outfit, expression) {
 
-    const confirmed = window.confirm(
-      "開始新遊戲將覆蓋原本的存檔，確定要繼續嗎？"
+  const info = CHARACTERS[character];
+
+  if (!info) return;
+
+  const candidates = [
+
+    getSpritePath(character, outfit, expression),
+
+    getSpritePath(character, outfit, "neutral"),
+
+    getSpritePath(
+      character,
+      info.defaultOutfit,
+      expression
+    ),
+
+    getSpritePath(
+      character,
+      info.defaultOutfit,
+      "neutral"
+    )
+
+  ];
+
+  const paths = [...new Set(candidates)];
+
+  const requestId =
+    String(Number(img.dataset.requestId || 0) + 1);
+
+  img.dataset.requestId = requestId;
+
+  let index = 0;
+
+  img.style.visibility = "hidden";
+
+  function tryNext() {
+
+    if (img.dataset.requestId !== requestId) return;
+
+    if (index >= paths.length) {
+
+      img.style.visibility = "hidden";
+
+      console.warn("找不到角色圖片：", paths);
+
+      return;
+
+    }
+
+    const path = paths[index++];
+
+    const testImage = new Image();
+
+    testImage.onload = function () {
+
+      if (img.dataset.requestId !== requestId) return;
+
+      img.src = path;
+
+      img.style.visibility = "visible";
+
+    };
+
+    testImage.onerror = tryNext;
+
+    testImage.src = path;
+
+  }
+
+  tryNext();
+
+}
+
+
+/* =========================================
+   11. 顯示角色
+========================================= */
+
+function showCharacter(
+
+  character,
+
+  outfit,
+
+  expression,
+
+  position,
+
+  effect = null
+
+) {
+
+  const info = CHARACTERS[character];
+
+  if (!info) return;
+
+  if (!POSITIONS.includes(position)) {
+
+    position = "center";
+
+  }
+
+  outfit = outfit || info.defaultOutfit;
+
+  expression = expression || info.defaultExpression;
+
+  const slot = $("character-" + position);
+
+  const img = $("sprite-" + position);
+
+  const previous = state.characters[position];
+
+  const entering =
+    slot.hidden ||
+    !previous ||
+    previous.character !== character;
+
+  const changed =
+    entering ||
+    previous.outfit !== outfit ||
+    previous.expression !== expression;
+
+  slot.hidden = false;
+
+  img.alt = info.name;
+
+  slot.classList.remove(
+
+    "is-entering",
+
+    "is-leaving",
+
+    "is-surprised",
+
+    "is-shaking"
+
+  );
+
+  img.classList.remove("expression-change");
+
+  if (changed) {
+
+    loadSprite(
+
+      img,
+
+      character,
+
+      outfit,
+
+      expression
+
     );
 
-    if (!confirmed) return;
+  }
+
+  // 重新觸發動畫
+
+  void img.offsetWidth;
+
+  if (entering) {
+
+    slot.classList.add("is-entering");
+
+  } else if (changed) {
+
+    img.classList.add("expression-change");
 
   }
 
-  startGame();
+  if (effect === "surprised") {
+
+    slot.classList.add("is-surprised");
+
+  }
+
+  if (effect === "shake") {
+
+    slot.classList.add("is-shaking");
+
+  }
+
+  state.characters[position] = {
+
+    character,
+
+    outfit,
+
+    expression
+
+  };
 
 }
 
 
 /* =========================================
-   08. 載入劇情
+   12. 隱藏角色
 ========================================= */
 
-function showScene(sceneId, lineIndex = 0) {
+function hideCharacter(position) {
 
-  const scene = scenes[sceneId];
+  if (!POSITIONS.includes(position)) return;
 
-  if (!scene) {
+  const slot = $("character-" + position);
 
-    console.error("找不到劇情：", sceneId);
+  const img = $("sprite-" + position);
 
-    showToast("劇情載入失敗");
+  img.dataset.requestId =
+    String(Number(img.dataset.requestId || 0) + 1);
+
+  slot.hidden = true;
+
+  slot.classList.remove(
+
+    "is-speaking",
+
+    "is-listening",
+
+    "is-entering",
+
+    "is-leaving",
+
+    "is-surprised",
+
+    "is-shaking"
+
+  );
+
+  img.removeAttribute("src");
+
+  img.alt = "";
+
+  delete state.characters[position];
+
+}
+
+
+function clearCharacters() {
+
+  POSITIONS.forEach(hideCharacter);
+
+}
+
+
+/* =========================================
+   13. 說話角色高亮
+========================================= */
+
+function highlightSpeaker(character) {
+
+  POSITIONS.forEach(position => {
+
+    const slot = $("character-" + position);
+
+    const data = state.characters[position];
+
+    slot.classList.remove(
+
+      "is-speaking",
+
+      "is-listening"
+
+    );
+
+    if (!data || !character) return;
+
+    if (data.character === character) {
+
+      slot.classList.add("is-speaking");
+
+    } else {
+
+      slot.classList.add("is-listening");
+
+    }
+
+  });
+
+}
+
+
+/* =========================================
+   14. 處理角色登場與換裝
+========================================= */
+
+function updateCharacter(line) {
+
+  if (line.clearCharacters) {
+
+    clearCharacters();
+
+  }
+
+  if (line.hide) {
+
+    const positions = Array.isArray(line.hide)
+      ? line.hide
+      : [line.hide];
+
+    positions.forEach(hideCharacter);
+
+  }
+
+  if (!line.character) {
+
+    highlightSpeaker(null);
 
     return;
 
   }
 
-  stopTyping();
+  const info = CHARACTERS[line.character];
 
-  state.currentScene = sceneId;
+  if (!info) return;
 
-  state.lineIndex = Math.max(
-    0,
-    Math.min(lineIndex, scene.lines.length - 1)
+  const oldPosition = POSITIONS.find(position =>
+
+    state.characters[position]?.character
+      === line.character
+
   );
 
-  state.finished = sceneId.endsWith("Ending");
+  const oldData = oldPosition
 
-  chapterTitle.textContent = scene.chapter;
+    ? state.characters[oldPosition]
 
-  speakerName.textContent = scene.speaker;
+    : null;
 
-  locationLabel.textContent = scene.location;
+  const position =
 
-  timeLabel.textContent = scene.time;
+    line.position ||
 
-  choicesContainer.replaceChildren();
+    oldPosition ||
 
-  updateEvidenceCount();
+    "center";
 
-  renderDialogue();
+  const outfit =
 
-  saveGame(false);
+    line.outfit ||
+
+    oldData?.outfit ||
+
+    info.defaultOutfit;
+
+  const expression =
+
+    line.expression ||
+
+    oldData?.expression ||
+
+    info.defaultExpression;
+
+  if (oldPosition && oldPosition !== position) {
+
+    hideCharacter(oldPosition);
+
+  }
+
+  showCharacter(
+
+    line.character,
+
+    outfit,
+
+    expression,
+
+    position,
+
+    line.effect
+
+  );
+
+  highlightSpeaker(line.character);
 
 }
 
 
 /* =========================================
-   09. 顯示對話
+   15. 場景背景切換
 ========================================= */
 
-function renderDialogue() {
+let backgroundToken = 0;
 
-  const scene = scenes[state.currentScene];
+function setBackground(filename) {
 
-  const text = scene.lines[state.lineIndex];
+  const token = ++backgroundToken;
 
-  choicesContainer.replaceChildren();
+  DOM.background.hidden = true;
 
-  nextButton.hidden = false;
+  DOM.defaultScene.hidden = false;
 
-  sceneProgress.textContent =
-    `${state.lineIndex + 1} / ${scene.lines.length}`;
+  if (!filename) return;
 
-  typeText(text);
+  const path = CONFIG.backgroundPath + filename;
+
+  const testImage = new Image();
+
+  testImage.onload = function () {
+
+    if (token !== backgroundToken) return;
+
+    DOM.background.src = path;
+
+    DOM.background.hidden = false;
+
+    DOM.defaultScene.hidden = true;
+
+  };
+
+  testImage.onerror = function () {
+
+    if (token !== backgroundToken) return;
+
+    DOM.background.hidden = true;
+
+    DOM.defaultScene.hidden = false;
+
+    console.warn("找不到背景圖片：", path);
+
+  };
+
+  testImage.src = path;
 
 }
 
 
 /* =========================================
-   10. 逐字播放效果
+   16. 文字播放系統
 ========================================= */
 
 function stopTyping() {
 
-  clearInterval(typingTimer);
+  clearTimeout(typingTimer);
 
   typingTimer = null;
 
@@ -725,111 +1273,175 @@ function typeText(text) {
 
   stopTyping();
 
-  currentFullText = text;
+  fullText = text || "";
 
-  dialogueText.textContent = "";
+  DOM.dialogueText.textContent = "";
 
-  if (reducedMotion || text.length === 0) {
-
-    dialogueText.textContent = text;
-
-    onDialogueFinished();
-
-    return;
-
-  }
+  const characters = Array.from(fullText);
 
   let index = 0;
 
-  const characters = Array.from(text);
-
   isTyping = true;
 
-  typingTimer = setInterval(() => {
+  function typeNext() {
 
-    dialogueText.textContent += characters[index];
+    if (index < characters.length) {
 
-    index++;
+      DOM.dialogueText.textContent +=
 
-    if (index >= characters.length) {
+        characters[index++];
 
-      stopTyping();
+      typingTimer = setTimeout(
 
-      onDialogueFinished();
+        typeNext,
+
+        CONFIG.textSpeed
+
+      );
+
+    } else {
+
+      isTyping = false;
+
+      typingTimer = null;
 
     }
 
-  }, CONFIG.typingSpeed);
+  }
+
+  typeNext();
 
 }
 
 
-/* 立即顯示完整對話 */
-
-function skipTyping() {
+function finishTyping() {
 
   stopTyping();
 
-  dialogueText.textContent = currentFullText;
-
-  onDialogueFinished();
+  DOM.dialogueText.textContent = fullText;
 
 }
 
 
 /* =========================================
-   11. 對話結束後的處理
+   17. 顯示劇情場景
 ========================================= */
 
-function onDialogueFinished() {
+function showScene(sceneId, startLine = 0, restore = false) {
 
-  const scene = scenes[state.currentScene];
+  const scene = STORY[sceneId];
 
-  const isLastLine =
-    state.lineIndex === scene.lines.length - 1;
+  if (!scene) {
 
-  if (isLastLine && scene.choices) {
+    showToast("找不到指定劇情");
 
-    nextButton.hidden = true;
-
-    showChoices(scene.choices);
-
-  } else {
-
-    nextButton.hidden = false;
-
-  }
-
-}
-
-
-/* =========================================
-   12. 下一句對話
-========================================= */
-
-function nextDialogue() {
-
-  if (gameScreen.hidden || !evidencePanel.hidden) {
     return;
+
   }
+
+  stopTyping();
+
+  if (!restore) {
+
+    clearCharacters();
+
+  }
+
+  state.scene = sceneId;
+
+  state.lineIndex = Math.max(
+
+    0,
+
+    Math.min(startLine, scene.lines.length - 1)
+
+  );
+
+  DOM.chapterTitle.textContent = scene.chapter;
+
+  DOM.locationLabel.textContent = scene.location;
+
+  DOM.timeLabel.textContent = scene.time;
+
+  DOM.choices.innerHTML = "";
+
+  DOM.nextBtn.hidden = false;
+
+  setBackground(scene.background);
+
+  showLine();
+
+}
+
+
+/* =========================================
+   18. 顯示單句對話
+========================================= */
+
+function showLine() {
+
+  lineToken++;
+
+  const scene = STORY[state.scene];
+
+  const line = scene.lines[state.lineIndex];
+
+  if (!line) return;
+
+  DOM.choices.innerHTML = "";
+
+  DOM.nextBtn.hidden = false;
+
+  updateCharacter(line);
+
+  const info = CHARACTERS[line.character];
+
+  DOM.speakerName.textContent =
+
+    line.speaker ||
+
+    info?.name ||
+
+    "旁白";
+
+  DOM.speakerTag.style.color =
+
+    info?.color || "";
+
+  DOM.progress.textContent =
+
+    `${state.lineIndex + 1} / ${scene.lines.length}`;
+
+  typeText(line.text);
+
+}
+
+
+/* =========================================
+   19. 下一句對話
+========================================= */
+
+function nextLine() {
+
+  if (currentScreen !== "game") return;
+
+  if (!DOM.evidencePanel.hidden) return;
 
   if (isTyping) {
 
-    skipTyping();
+    finishTyping();
 
     return;
 
   }
 
-  const scene = scenes[state.currentScene];
+  const scene = STORY[state.scene];
 
   if (state.lineIndex < scene.lines.length - 1) {
 
     state.lineIndex++;
 
-    renderDialogue();
-
-    saveGame(false);
+    showLine();
 
     return;
 
@@ -839,13 +1451,13 @@ function nextDialogue() {
 
     showChoices(scene.choices);
 
-    return;
-
-  }
-
-  if (scene.next) {
+  } else if (scene.next) {
 
     showScene(scene.next);
+
+  } else if (scene.ending) {
+
+    showEnding();
 
   }
 
@@ -853,21 +1465,16 @@ function nextDialogue() {
 
 
 /* =========================================
-   13. 顯示玩家選項
+   20. 玩家選項
 ========================================= */
 
 function showChoices(choices) {
 
-  choicesContainer.replaceChildren();
+  DOM.choices.innerHTML = "";
 
-  choices.forEach((choice) => {
+  DOM.nextBtn.hidden = true;
 
-    if (
-      choice.onlyIfMissing &&
-      state.evidence.includes(choice.onlyIfMissing)
-    ) {
-      return;
-    }
+  choices.forEach(choice => {
 
     const button = document.createElement("button");
 
@@ -877,11 +1484,27 @@ function showChoices(choices) {
 
     button.addEventListener("click", () => {
 
-      makeChoice(choice);
+      DOM.choices.innerHTML = "";
+
+      if (choice.evidence) {
+
+        choice.evidence.forEach(collectEvidence);
+
+      }
+
+      if (choice.action === "home") {
+
+        returnHome();
+
+      } else if (choice.next) {
+
+        showScene(choice.next);
+
+      }
 
     });
 
-    choicesContainer.appendChild(button);
+    DOM.choices.appendChild(button);
 
   });
 
@@ -889,33 +1512,42 @@ function showChoices(choices) {
 
 
 /* =========================================
-   14. 玩家選擇處理
+   21. 結局系統
 ========================================= */
 
-function makeChoice(choice) {
+function showEnding() {
 
-  state.history.push({
-    scene: state.currentScene,
-    choice: choice.text
-  });
+  DOM.progress.textContent = "THE END";
 
-  if (choice.evidence) {
+  showChoices([
 
-    collectEvidence(choice.evidence);
+    {
 
-  }
+      text: "重新開始遊戲",
 
-  if (choice.action) {
+      next: CONFIG.startScene
 
-    handleAction(choice.action);
+    },
 
-    return;
+    {
 
-  }
+      text: "返回主選單",
 
-  if (choice.next) {
+      action: "home"
 
-    showScene(choice.next);
+    }
+
+  ]);
+
+  const restartButton = DOM.choices.firstElementChild;
+
+  if (restartButton) {
+
+    const newButton = restartButton.cloneNode(true);
+
+    restartButton.replaceWith(newButton);
+
+    newButton.addEventListener("click", startGame);
 
   }
 
@@ -923,350 +1555,100 @@ function makeChoice(choice) {
 
 
 /* =========================================
-   15. 特殊操作
+   22. 證據蒐集
 ========================================= */
 
-function handleAction(action) {
+function collectEvidence(id) {
 
-  switch (action) {
+  if (!EVIDENCE[id]) return;
 
-    case "evidence":
+  if (state.evidence.includes(id)) return;
 
-      openEvidence();
+  state.evidence.push(id);
 
-      break;
+  updateEvidence();
 
-
-    case "restart":
-
-      confirmNewGame();
-
-      break;
-
-
-    case "menu":
-
-      saveGame(false);
-
-      showScreen(mainMenu);
-
-      break;
-
-
-    case "evaluate":
-
-      evaluateCase();
-
-      break;
-
-
-    default:
-
-      console.warn("未知操作：", action);
-
-  }
+  showToast("已取得線索：" + EVIDENCE[id].title);
 
 }
 
 
-/* =========================================
-   16. 蒐集證據
-========================================= */
+function updateEvidence() {
 
-function collectEvidence(evidenceId) {
+  DOM.evidenceCount.textContent = state.evidence.length;
 
-  const evidence = evidenceData[evidenceId];
-
-  if (!evidence) return;
-
-  if (state.evidence.includes(evidenceId)) {
-
-    showToast("已經取得這項證據");
-
-    return;
-
-  }
-
-  state.evidence.push(evidenceId);
-
-  updateEvidenceCount();
-
-  showToast(`取得新證據：${evidence.name}`);
-
-  saveGame(false);
-
-}
-
-
-function updateEvidenceCount() {
-
-  evidenceCount.textContent = state.evidence.length;
-
-}
-
-
-/* =========================================
-   17. 案件檔案系統
-========================================= */
-
-function openEvidence() {
-
-  if (isTyping) {
-
-    skipTyping();
-
-  }
-
-  previousFocus = document.activeElement;
-
-  evidenceList.replaceChildren();
+  DOM.evidenceList.innerHTML = "";
 
   if (state.evidence.length === 0) {
 
-    const empty = document.createElement("li");
+    const item = document.createElement("li");
 
-    empty.textContent =
-      "目前尚未取得證據，請繼續探索劇情。";
+    item.textContent = "目前尚未取得任何線索。";
 
-    evidenceList.appendChild(empty);
+    DOM.evidenceList.appendChild(item);
 
-  } else {
-
-    state.evidence.forEach((id, index) => {
-
-      const data = evidenceData[id];
-
-      if (!data) return;
-
-      const item = document.createElement("li");
-
-      const title = document.createElement("strong");
-
-      title.textContent =
-        `FILE ${String(index + 1).padStart(2, "0")}｜${data.name}`;
-
-      const type = document.createElement("p");
-
-      type.textContent = `類型：${data.type}`;
-
-      const description = document.createElement("p");
-
-      description.textContent = data.description;
-
-      item.append(title, type, description);
-
-      evidenceList.appendChild(item);
-
-    });
+    return;
 
   }
 
-  evidencePanel.hidden = false;
+  state.evidence.forEach(id => {
 
-  $("close-evidence-btn").focus();
+    const evidence = EVIDENCE[id];
+
+    if (!evidence) return;
+
+    const item = document.createElement("li");
+
+    const title = document.createElement("strong");
+
+    const description = document.createElement("p");
+
+    title.textContent = evidence.title;
+
+    description.textContent = evidence.description;
+
+    item.append(title, description);
+
+    DOM.evidenceList.appendChild(item);
+
+  });
+
+}
+
+
+function openEvidence() {
+
+  updateEvidence();
+
+  DOM.evidencePanel.hidden = false;
+
+  DOM.closeEvidenceBtn.focus();
 
 }
 
 
 function closeEvidence() {
 
-  evidencePanel.hidden = true;
-
-  if (previousFocus) {
-
-    previousFocus.focus();
-
-  }
+  DOM.evidencePanel.hidden = true;
 
 }
 
 
 /* =========================================
-   18. 案件分析與結局判斷
-
-   此處只評估玩家的資料蒐集進度，
-   不代表現實案件的法律判決。
-========================================= */
-
-function evaluateCase() {
-
-  if (state.evidence.length >= 3) {
-
-    showScene("goodEnding");
-
-  } else {
-
-    showScene("incompleteEnding");
-
-  }
-
-}
-
-
-/* =========================================
-   19. 存檔系統
-========================================= */
-
-function saveGame(showMessage = true) {
-
-  try {
-
-    const saveData = {
-
-      version: CONFIG.version,
-
-      savedAt: new Date().toISOString(),
-
-      state: state
-
-    };
-
-    localStorage.setItem(
-      CONFIG.saveKey,
-      JSON.stringify(saveData)
-    );
-
-    updateContinueButton();
-
-    if (showMessage) {
-
-      showToast("遊戲進度已儲存");
-
-    }
-
-  } catch (error) {
-
-    console.error("存檔失敗：", error);
-
-    if (showMessage) {
-
-      showToast("無法儲存遊戲進度");
-
-    }
-
-  }
-
-}
-
-
-/* 檢查存檔是否存在 */
-
-function hasSave() {
-
-  try {
-
-    const raw = localStorage.getItem(CONFIG.saveKey);
-
-    if (!raw) return false;
-
-    const data = JSON.parse(raw);
-
-    return Boolean(
-      data &&
-      data.version === CONFIG.version &&
-      data.state &&
-      Object.hasOwn(scenes, data.state.currentScene)
-    );
-
-  } catch (error) {
-
-    return false;
-
-  }
-
-}
-
-
-/* 更新繼續遊戲按鈕 */
-
-function updateContinueButton() {
-
-  continueButton.disabled = !hasSave();
-
-}
-
-
-/* =========================================
-   20. 讀取存檔
-========================================= */
-
-function loadGame() {
-
-  if (!hasSave()) {
-
-    showToast("目前沒有可讀取的存檔");
-
-    return;
-
-  }
-
-  try {
-
-    const saveData = JSON.parse(
-      localStorage.getItem(CONFIG.saveKey)
-    );
-
-    const savedState = saveData.state;
-
-    state = {
-
-      currentScene: savedState.currentScene,
-
-      lineIndex:
-        Number.isInteger(savedState.lineIndex)
-          ? savedState.lineIndex
-          : 0,
-
-      evidence:
-        Array.isArray(savedState.evidence)
-          ? [...new Set(savedState.evidence)]
-              .filter(id => Object.hasOwn(evidenceData, id))
-          : [],
-
-      history:
-        Array.isArray(savedState.history)
-          ? savedState.history
-          : [],
-
-      finished: Boolean(savedState.finished)
-
-    };
-
-    showScreen(gameScreen);
-
-    showScene(
-      state.currentScene,
-      state.lineIndex
-    );
-
-    showToast("已讀取遊戲進度");
-
-  } catch (error) {
-
-    console.error("讀取失敗：", error);
-
-    showToast("存檔讀取失敗");
-
-  }
-
-}
-
-
-/* =========================================
-   21. 系統通知
+   23. 系統通知
 ========================================= */
 
 function showToast(message) {
 
   clearTimeout(toastTimer);
 
-  toast.textContent = message;
+  DOM.toast.textContent = message;
 
-  toast.hidden = false;
+  DOM.toast.hidden = false;
 
   toastTimer = setTimeout(() => {
 
-    toast.hidden = true;
+    DOM.toast.hidden = true;
 
   }, 2500);
 
@@ -1274,135 +1656,259 @@ function showToast(message) {
 
 
 /* =========================================
-   22. 主選單按鈕
+   24. 儲存遊戲
 ========================================= */
 
-$("start-btn").addEventListener(
-  "click",
-  confirmNewGame
-);
+function saveGame() {
 
+  try {
 
-$("continue-btn").addEventListener(
-  "click",
-  loadGame
-);
+    const saveData = {
 
+      version: 2,
 
-$("about-btn").addEventListener(
-  "click",
-  () => showScreen(aboutScreen)
-);
+      scene: state.scene,
 
+      lineIndex: state.lineIndex,
 
-$("back-menu-btn").addEventListener(
-  "click",
-  () => showScreen(mainMenu)
-);
+      evidence: state.evidence,
 
+      characters: state.characters,
 
-/* =========================================
-   23. 遊戲畫面按鈕
-========================================= */
+      savedAt: new Date().toISOString()
 
-$("home-btn").addEventListener(
-  "click",
-  () => {
+    };
 
-    saveGame(false);
+    localStorage.setItem(
 
-    showScreen(mainMenu);
+      CONFIG.saveKey,
+
+      JSON.stringify(saveData)
+
+    );
+
+    updateContinueButton();
+
+    showToast("遊戲進度已儲存");
+
+  } catch (error) {
+
+    console.error(error);
+
+    showToast("儲存失敗，請確認瀏覽器設定");
 
   }
-);
 
-
-$("save-btn").addEventListener(
-  "click",
-  () => saveGame(true)
-);
-
-
-nextButton.addEventListener(
-  "click",
-  nextDialogue
-);
-
-
-dialogueText.addEventListener(
-  "click",
-  nextDialogue
-);
-
-
-$("evidence-btn").addEventListener(
-  "click",
-  openEvidence
-);
-
-
-$("close-evidence-btn").addEventListener(
-  "click",
-  closeEvidence
-);
-
-
-/* 點擊案件檔案外側關閉 */
-
-document.querySelector(
-  "[data-close-evidence]"
-).addEventListener(
-  "click",
-  closeEvidence
-);
+}
 
 
 /* =========================================
-   24. 鍵盤操作
+   25. 讀取存檔
 ========================================= */
 
-document.addEventListener("keydown", (event) => {
+function readSave() {
 
-  if (!evidencePanel.hidden) {
+  try {
 
-    if (event.key === "Escape") {
+    const raw = localStorage.getItem(CONFIG.saveKey);
 
-      closeEvidence();
+    if (!raw) return null;
+
+    const data = JSON.parse(raw);
+
+    if (
+
+      data.version !== 2 ||
+
+      !STORY[data.scene] ||
+
+      !Number.isInteger(data.lineIndex) ||
+
+      data.lineIndex < 0 ||
+
+      data.lineIndex >= STORY[data.scene].lines.length
+
+    ) {
+
+      return null;
 
     }
 
-    if (event.key === "Tab") {
+    return data;
 
-      event.preventDefault();
+  } catch (error) {
 
-      $("close-evidence-btn").focus();
+    return null;
 
-    }
+  }
+
+}
+
+
+function loadGame() {
+
+  const data = readSave();
+
+  if (!data) {
+
+    showToast("目前沒有可讀取的存檔");
 
     return;
 
   }
 
-  if (gameScreen.hidden) return;
+  clearCharacters();
 
-  if (event.repeat) return;
+  state = {
 
-  if (
-    event.target.closest(
-      "button, input, textarea, select, a"
-    )
-  ) {
-    return;
+    scene: data.scene,
+
+    lineIndex: data.lineIndex,
+
+    evidence: Array.isArray(data.evidence)
+
+      ? [...new Set(data.evidence.filter(id => EVIDENCE[id]))]
+
+      : [],
+
+    characters: {}
+
+  };
+
+  showScreen("game");
+
+  POSITIONS.forEach(position => {
+
+    const character = data.characters?.[position];
+
+    if (!character) return;
+
+    if (!CHARACTERS[character.character]) return;
+
+    showCharacter(
+
+      character.character,
+
+      character.outfit,
+
+      character.expression,
+
+      position
+
+    );
+
+  });
+
+  updateEvidence();
+
+  showScene(data.scene, data.lineIndex, true);
+
+  showToast("已讀取遊戲進度");
+
+}
+
+
+function updateContinueButton() {
+
+  DOM.continueBtn.disabled = !readSave();
+
+}
+
+
+/* =========================================
+   26. 開始新遊戲
+========================================= */
+
+function startGame() {
+
+  stopTyping();
+
+  clearCharacters();
+
+  state = {
+
+    scene: CONFIG.startScene,
+
+    lineIndex: 0,
+
+    evidence: [],
+
+    characters: {}
+
+  };
+
+  updateEvidence();
+
+  showScreen("game");
+
+  showScene(CONFIG.startScene);
+
+}
+
+
+/* =========================================
+   27. 返回主選單
+========================================= */
+
+function returnHome() {
+
+  showScreen("menu");
+
+  updateContinueButton();
+
+}
+
+
+/* =========================================
+   28. 按鈕事件
+========================================= */
+
+DOM.startBtn.addEventListener("click", startGame);
+
+DOM.continueBtn.addEventListener("click", loadGame);
+
+DOM.aboutBtn.addEventListener("click", () => {
+
+  showScreen("about");
+
+});
+
+DOM.homeBtn.addEventListener("click", returnHome);
+
+DOM.backMenuBtn.addEventListener("click", returnHome);
+
+DOM.nextBtn.addEventListener("click", nextLine);
+
+DOM.dialogueText.addEventListener("click", () => {
+
+  if (!DOM.nextBtn.hidden) {
+
+    nextLine();
+
   }
 
-  if (
-    event.code === "Space" ||
-    event.key === "Enter"
-  ) {
+});
 
-    event.preventDefault();
+DOM.saveBtn.addEventListener("click", saveGame);
 
-    nextDialogue();
+DOM.evidenceBtn.addEventListener("click", openEvidence);
+
+DOM.closeEvidenceBtn.addEventListener("click", () => {
+
+  closeEvidence();
+
+  DOM.evidenceBtn.focus();
+
+});
+
+
+DOM.evidencePanel.addEventListener("click", event => {
+
+  if (event.target.dataset.closeEvidence === "true") {
+
+    closeEvidence();
+
+    DOM.evidenceBtn.focus();
 
   }
 
@@ -1410,27 +1916,85 @@ document.addEventListener("keydown", (event) => {
 
 
 /* =========================================
-   25. 遊戲初始化
+   29. 鍵盤操作
 ========================================= */
 
-function initializeGame() {
+document.addEventListener("keydown", event => {
 
-  showScreen(mainMenu);
+  if (event.key === "Escape") {
+
+    if (!DOM.evidencePanel.hidden) {
+
+      closeEvidence();
+
+      DOM.evidenceBtn.focus();
+
+    }
+
+    return;
+
+  }
+
+  if (currentScreen !== "game") return;
+
+  if (!DOM.evidencePanel.hidden) return;
+
+  if (DOM.nextBtn.hidden) return;
+
+  if (event.repeat) return;
+
+  if (
+
+    event.target.closest?.(
+
+      "button, input, textarea, select, a"
+
+    )
+
+  ) return;
+
+  if (
+
+    event.key === "Enter" ||
+
+    event.code === "Space"
+
+  ) {
+
+    event.preventDefault();
+
+    nextLine();
+
+  }
+
+});
+
+
+/* =========================================
+   30. 遊戲初始化
+========================================= */
+
+function init() {
+
+  clearCharacters();
+
+  updateEvidence();
 
   updateContinueButton();
 
-  updateEvidenceCount();
+  showScreen("menu");
 
   console.log(
-    "界線之外 Beyond the Line V1.0 已載入"
+
+    "Beyond the Line — Visual Novel Engine V2.0"
+
   );
 
 }
 
-
-initializeGame();
+init();
 
 
 /* =========================================
-   END OF GAME ENGINE
+   END OF SCRIPT.JS
 ========================================= */
