@@ -1,44 +1,37 @@
- 
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="zh-Hant">
 
 <head>
-  <meta charset="utf-8">
+
+  <meta charset="UTF-8">
 
   <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-
-  <meta name="theme-color" content="#101927">
-
-  <meta name="description"
-        content="《界線之外》— 劇情選擇、證據蒐集與法律推理的互動視覺小說。">
+        content="width=device-width, initial-scale=1.0">
 
   <title>界線之外｜Beyond the Line</title>
 
-  <!-- 連接遊戲樣式 -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- 連接遊戲互動程式 -->
   <script src="script.js" defer></script>
+
 </head>
 
 <body>
 
   <div class="app-shell">
 
-    <!-- 背景顆粒效果 -->
     <div class="grain" aria-hidden="true"></div>
 
 
-    <!-- ===================================
-         第一部分：遊戲主選單
-    ==================================== -->
+    <!-- =====================================
+         01. 遊戲主選單
+    ====================================== -->
 
     <section id="main-menu"
              class="screen menu-screen"
              aria-label="遊戲主選單">
 
-      <!-- 校園夜景裝飾 -->
       <div class="menu-art" aria-hidden="true">
 
         <div class="moon"></div>
@@ -52,7 +45,6 @@
       </div>
 
 
-      <!-- 主選單文字 -->
       <div class="menu-content">
 
         <p class="eyebrow">
@@ -79,37 +71,46 @@
 
 
         <!-- 主選單按鈕 -->
-        <nav class="menu-actions"
-             aria-label="主選單操作">
+
+        <nav class="menu-actions">
 
           <button id="start-btn"
                   class="action-btn action-primary">
 
             <span>01</span>
+
             開始新遊戲
-            <span aria-hidden="true">↗</span>
+
+            <span>↗</span>
 
           </button>
+
 
           <button id="continue-btn"
                   class="action-btn">
 
             <span>02</span>
+
             繼續遊戲
-            <span aria-hidden="true">→</span>
+
+            <span>→</span>
 
           </button>
+
 
           <button id="about-btn"
                   class="action-btn">
 
             <span>03</span>
+
             遊戲說明
-            <span aria-hidden="true">→</span>
+
+            <span>→</span>
 
           </button>
 
         </nav>
+
 
         <p class="menu-footnote">
           原創互動故事 · 教育用途 · 適合 13 歲以上
@@ -117,31 +118,36 @@
 
       </div>
 
-      <div class="vertical-caption"
-           aria-hidden="true">
+
+      <div class="vertical-caption">
         TRUTH IS NEVER ONE-SIDED
       </div>
 
     </section>
 
 
-    <!-- ===================================
-         第二部分：主要遊戲畫面
-    ==================================== -->
+
+    <!-- =====================================
+         02. 正式遊戲畫面
+    ====================================== -->
 
     <section id="game-screen"
              class="screen game-screen"
-             hidden
-             aria-label="遊戲畫面">
+             hidden>
 
-      <!-- 遊戲頂部工具列 -->
+
+      <!-- 上方工具列 -->
+
       <header class="game-topbar">
 
         <button id="home-btn"
                 class="icon-button"
                 aria-label="返回主選單">
+
           ⌂
+
         </button>
+
 
         <div class="chapter-meta">
 
@@ -155,12 +161,16 @@
 
         </div>
 
+
         <div class="topbar-actions">
 
           <button id="save-btn"
                   class="small-button">
+
             儲存
+
           </button>
+
 
           <button id="evidence-btn"
                   class="small-button">
@@ -176,12 +186,34 @@
       </header>
 
 
-      <!-- 遊戲場景 -->
+
+      <!-- =====================================
+           03. 遊戲場景
+      ====================================== -->
+
       <main id="scene"
             class="scene scene-dorm">
 
-        <!-- 場景背景與人物裝飾 -->
-        <div class="scene-illustration"
+
+        <!-- 正式背景圖片 -->
+
+        <div id="background-layer"
+             class="background-layer"
+             aria-hidden="true">
+
+          <img id="scene-background"
+               class="scene-background"
+               alt=""
+               hidden>
+
+        </div>
+
+
+
+        <!-- 原本的預設場景 -->
+
+        <div id="default-scene"
+             class="scene-illustration"
              aria-hidden="true">
 
           <div class="scene-window">
@@ -192,6 +224,7 @@
 
           </div>
 
+
           <div class="desk">
 
             <div class="desk-lamp"></div>
@@ -200,18 +233,78 @@
 
           </div>
 
-          <div class="character-silhouette">
+        </div>
 
-            <div class="character-head"></div>
 
-            <div class="character-body"></div>
+
+        <!-- 場景光影效果 -->
+
+        <div id="scene-effects"
+             class="scene-effects"
+             aria-hidden="true">
+
+        </div>
+
+
+
+        <!-- =====================================
+             04. 角色立繪系統
+        ====================================== -->
+
+        <div id="character-layer"
+             class="character-layer"
+             aria-label="場景角色">
+
+
+          <!-- 左側角色 -->
+
+          <div id="character-left"
+               class="character-slot character-left"
+               hidden>
+
+            <img id="sprite-left"
+                 class="character-sprite"
+                 alt=""
+                 draggable="false">
+
+          </div>
+
+
+
+          <!-- 中央角色 -->
+
+          <div id="character-center"
+               class="character-slot character-center"
+               hidden>
+
+            <img id="sprite-center"
+                 class="character-sprite"
+                 alt=""
+                 draggable="false">
+
+          </div>
+
+
+
+          <!-- 右側角色 -->
+
+          <div id="character-right"
+               class="character-slot character-right"
+               hidden>
+
+            <img id="sprite-right"
+                 class="character-sprite"
+                 alt=""
+                 draggable="false">
 
           </div>
 
         </div>
 
 
-        <!-- 地點與時間 -->
+
+        <!-- 場景資訊 -->
+
         <div class="scene-caption">
 
           <span id="location-label">
@@ -225,12 +318,18 @@
         </div>
 
 
-        <!-- 劇情對話區域 -->
+
+        <!-- =====================================
+             05. 角色對話區域
+        ====================================== -->
+
         <div class="dialogue-area">
 
           <div class="dialogue-card">
 
+
             <!-- 說話角色 -->
+
             <div class="speaker-tag">
 
               <span class="speaker-diamond">
@@ -244,29 +343,34 @@
             </div>
 
 
+
             <!-- 對話文字 -->
+
             <p id="dialogue-text"
                aria-live="polite">
+
             </p>
 
 
-            <!-- 下一句對話 -->
-            <button id="next-btn"
-                    class="next-button"
-                    aria-label="下一句對話">
 
-              NEXT
-              <span>⌄</span>
+            <!-- 下一句 -->
+
+            <button id="next-btn"
+                    class="next-button">
+
+              NEXT <span>⌄</span>
 
             </button>
 
           </div>
 
 
+
           <!-- 玩家選項 -->
+
           <div id="choices"
-               class="choice-list"
-               aria-label="劇情選項">
+               class="choice-list">
+
           </div>
 
         </div>
@@ -274,10 +378,14 @@
       </main>
 
 
-      <!-- 底部資訊 -->
+
+      <!-- 遊戲底部資訊 -->
+
       <footer class="game-footer">
 
-        <span>BEYOND THE LINE</span>
+        <span>
+          BEYOND THE LINE
+        </span>
 
         <span id="scene-progress">
           STORY MODE
@@ -288,14 +396,14 @@
     </section>
 
 
-    <!-- ===================================
-         第三部分：遊戲說明
-    ==================================== -->
+
+    <!-- =====================================
+         06. 遊戲說明
+    ====================================== -->
 
     <section id="about-screen"
              class="screen info-screen"
-             hidden
-             aria-label="遊戲說明">
+             hidden>
 
       <div class="info-card">
 
@@ -312,36 +420,39 @@
         </p>
 
 
-        <!-- 遊戲玩法介紹 -->
         <div class="info-grid">
 
           <div>
 
-            <b>01 劇情選擇</b>
+            <h3>01｜劇情選擇</h3>
 
             <p>
-              閱讀角色對話，
-              決定下一步行動。
+              透過不同的選擇，
+              探索事件的發展與不同人物的觀點。
             </p>
 
           </div>
 
+
           <div>
 
-            <b>02 蒐集線索</b>
+            <h3>02｜蒐集線索</h3>
 
             <p>
-              從事件紀錄與人物說法整理資訊。
+              蒐集訊息紀錄、人物陳述及事件資料，
+              逐步理解案件的全貌。
             </p>
 
           </div>
 
+
           <div>
 
-            <b>03 案件分析</b>
+            <h3>03｜案件分析</h3>
 
             <p>
-              辨識已知事實與尚待釐清的法律要件。
+              根據掌握的資訊，
+              思考相關法律要件與事件中的界線。
             </p>
 
           </div>
@@ -349,11 +460,11 @@
         </div>
 
 
-        <!-- 法律聲明 -->
         <p class="disclaimer">
-          本遊戲為虛構教育作品，
-          不構成法律意見；
+
+          本遊戲為虛構教育作品，不構成法律意見；
           實際個案應依現行法規與具體事實判斷。
+
         </p>
 
 
@@ -369,25 +480,27 @@
     </section>
 
 
-    <!-- ===================================
-         第四部分：案件檔案／證據欄
-    ==================================== -->
+
+    <!-- =====================================
+         07. 案件檔案
+    ====================================== -->
 
     <div id="evidence-panel"
          class="overlay"
          hidden>
 
-      <!-- 背景遮罩 -->
+
       <div class="overlay-backdrop"
            data-close-evidence="true">
+
       </div>
 
 
-      <!-- 證據抽屜 -->
       <aside class="evidence-drawer"
              role="dialog"
              aria-modal="true"
              aria-labelledby="evidence-heading">
+
 
         <div class="drawer-heading">
 
@@ -403,6 +516,7 @@
 
           </div>
 
+
           <button id="close-evidence-btn"
                   class="icon-button"
                   aria-label="關閉案件檔案">
@@ -414,22 +528,24 @@
         </div>
 
 
-        <!-- 案件說明 -->
         <p class="drawer-intro">
+
           蒐集到的資料會保存在這裡。
-          線索不是結論，
-          請留意資訊是否完整。
+          線索不是結論，請留意資訊是否完整。
+
         </p>
 
 
-        <!-- 證據列表 -->
         <ul id="evidence-list"
             class="evidence-list">
+
         </ul>
 
 
         <div class="drawer-bottom">
+
           CONFIDENTIAL · INVESTIGATION NOTES
+
         </div>
 
       </aside>
@@ -437,18 +553,22 @@
     </div>
 
 
-    <!-- ===================================
-         第五部分：系統通知
-    ==================================== -->
+
+    <!-- =====================================
+         08. 系統通知
+    ====================================== -->
 
     <div id="toast"
          class="toast"
          role="status"
          aria-live="polite"
          hidden>
+
     </div>
+
 
   </div>
 
 </body>
+
 </html>
