@@ -59,9 +59,14 @@ const CHARACTERS = {
 
   }
 
-
-
- 
+  ,chen_yiqing: {
+    name: "陳以晴",
+    color: "#e3cba0",
+    defaultOutfit: "outfit_01",
+    defaultExpression: "neutral",
+    outfits: { outfit_01: "黃色大學T" }
+  }
+  // 未來其他角色新增在這裡
 
 };
 
@@ -502,8 +507,11 @@ const STORY = {
         "text": "妳有看見他跟著當事人進來嗎？"
       },
       {
-        "speaker": "目擊者",
-        "text": "我看到他在餐廳，但我已經坐在裡面，沒看見進來的過程。"
+        "text": "我看到他在餐廳，但我已經坐在裡面，沒看見進來的過程。",
+        "character": "chen_yiqing",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right"
       }
     ],
     "choices": [
@@ -695,8 +703,11 @@ const STORY = {
     "background": null,
     "lines": [
       {
-        "speaker": "目擊者",
-        "text": "我有看見他拿手機，但距離遠，沒看到畫面。"
+        "text": "我有看見他拿手機，但距離遠，沒看到畫面。",
+        "character": "chen_yiqing",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right"
       }
     ],
     "choices": [
@@ -1310,8 +1321,11 @@ const STORY = {
     "background": null,
     "lines": [
       {
-        "speaker": "目擊者",
-        "text": "我再確認一次：我只看到他拿手機，沒看到拍攝結果。"
+        "text": "我再確認一次：我只看到他拿手機，沒看到拍攝結果。",
+        "character": "chen_yiqing",
+        "outfit": "outfit_01",
+        "expression": "neutral",
+        "position": "right"
       },
       {
         "speaker": "調查員",
@@ -2861,6 +2875,276 @@ const STORY = {
         "action": "home"
       }
     ]
+  },
+  "visit_cafeteria": {
+    "chapter": "第二章・校園探索",
+    "location": "學生餐廳",
+    "time": "9/17 12:10",
+    "background": "campus_cafeteria.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "午餐時間，餐廳裡傳來餐具碰撞與學生交談的聲音。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "這裡就是妳那天用餐的地方？"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "left",
+        "text": "對，我和朋友坐在一起。那時我看見周承佑也在附近。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "妳有看見他跟著妳進來嗎？"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "left",
+        "text": "沒有，我只知道他當時在餐廳。"
+      },
+      {
+        "character": "chen_yiqing",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right",
+        "text": "我當時已經坐在餐廳裡，有看見他在附近，但沒看見他進來的過程。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：餐廳相遇；是否尾隨仍待查證。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "cafeteria"
+      }
+    ]
+  },
+  "visit_library": {
+    "chapter": "第二章・校園探索",
+    "location": "圖書館",
+    "time": "9/18 15:30",
+    "background": "campus_library.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "圖書館外，玻璃門映著午後樹影。"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "就是這裡。我到圖書館附近才看見他。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "有看到他走在妳後面，或跟著妳進館嗎？"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "沒有，我不知道他是什麼時候來的。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：圖書館進入順序尚未確認。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "library"
+      }
+    ]
+  },
+  "visit_academic": {
+    "chapter": "第二章・校園探索",
+    "location": "教學大樓",
+    "time": "9/20 17:20",
+    "background": "campus_academic.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "下課鈴聲響起，學生陸續離開教室。"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "那天我走出教室，又看見周承佑。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "這裡是大家都可能經過的地方，我們先記下時間與位置。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：教學區相遇，可能有正常動線重疊。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "academic"
+      }
+    ]
+  },
+  "visit_courtyard": {
+    "chapter": "第二章・校園探索",
+    "location": "中央中庭",
+    "time": "9/21 16:20",
+    "background": "campus_courtyard.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "中庭的噴泉持續運轉，長椅旁有學生休息。"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "那天下午，我和朋友從這裡走過。我好像看見他拿手機朝我的方向。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "妳有看清手機畫面嗎？"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "沒有。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：疑似拍攝，證據限制將於第三章進一步調查。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "courtyard"
+      }
+    ]
+  },
+  "visit_sports": {
+    "chapter": "第二章・校園探索",
+    "location": "操場",
+    "time": "9/22 18:00",
+    "background": "campus_sports.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "傍晚的操場，還有人在跑道上運動。"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "我記得遠處有個身影很像他。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "妳能確認是周承佑嗎？"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "不能，距離太遠了。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：人物身分與行為皆尚待查證。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "sports"
+      }
+    ]
+  },
+  "visit_dorm": {
+    "chapter": "第二章・校園探索",
+    "location": "學生宿舍",
+    "time": "9/24 21:08",
+    "background": "campus_dorm.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "宿舍的窗戶透出暖光。此處只重建事件，並非即時位置。"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "那天晚上，我在宿舍又收到他的訊息。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "有資料顯示他當時出現在宿舍嗎？"
+      },
+      {
+        "character": "lin_yuan",
+        "expression": "serious",
+        "position": "center",
+        "text": "沒有，我只收到訊息。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：後續聯絡，不代表關係人曾到場。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "dorm"
+      }
+    ]
+  },
+  "visit_admin": {
+    "chapter": "第二章・校園探索",
+    "location": "行政大樓／校安中心",
+    "time": "9/25 09:00",
+    "background": "campus_admin.svg",
+    "lines": [
+      {
+        "speaker": "旁白",
+        "text": "行政大樓內，校安中心的門牌清楚可見。"
+      },
+      {
+        "speaker": "校安人員",
+        "text": "案件 B-017 已建立。我們會依程序協助整理資訊。"
+      },
+      {
+        "speaker": "調查員",
+        "text": "先完成各地點的紀錄，再進一步訪談目擊者。"
+      },
+      {
+        "speaker": "系統",
+        "text": "已記錄：初步受理並非犯罪認定。"
+      }
+    ],
+    "choices": [
+      {
+        "text": "記錄線索並返回校園地圖",
+        "action": "campusReturn",
+        "campusId": "admin"
+      }
+    ]
   }
 };
 
@@ -2963,7 +3247,7 @@ const POSITIONS = ["left", "center", "right"];
 function showScreen(screen) {
 
   currentScreen = screen;
-  if (screen !== "game") closePhone();
+  if (screen !== "game") { closePhone(); closeCampus(); }
 
   DOM.menu.hidden = screen !== "menu";
 
@@ -3404,7 +3688,7 @@ function setBackground(filename) {
 
   if (!filename) return;
 
-  const path = CONFIG.backgroundPath + filename;
+  const path = CAMPUS_BACKGROUNDS[filename] || CONFIG.backgroundPath + filename;
 
   const testImage = new Image();
 
@@ -3552,7 +3836,9 @@ function showScene(sceneId, startLine = 0, restore = false) {
 
   setBackground(scene.background);
 
-  if (sceneId === "phone") { openPhone(); return; }
+  if (sceneId === "phone") { closeCampus(); openPhone(); return; }
+  if (sceneId === "locations") { closePhone(); openCampus(); return; }
+  closeCampus();
   closePhone();
   showLine();
 
@@ -3608,7 +3894,7 @@ function showLine() {
 
 function nextLine() {
 
-  if (currentScreen !== "game" || phoneDialog?.open) return;
+  if (currentScreen !== "game" || phoneDialog?.open || campusDialog?.open) return;
 
   if (!DOM.evidencePanel.hidden) return;
 
@@ -3679,7 +3965,11 @@ function showChoices(choices) {
 
       if (choice.classification) state.classifications[choice.classification.id] = choice.classification;
       if (choice.support) state.support = true;
-      if (choice.action === "evaluate") {
+      if (choice.action === "campusReturn") {
+        campusProgress();
+        if (!state.campusSeen.includes(choice.campusId)) state.campusSeen.push(choice.campusId);
+        showScene("locations");
+      } else if (choice.action === "evaluate") {
         evaluateReport(choice.report);
       } else if (choice.action === "restart") {
         startGame();
@@ -3867,6 +4157,7 @@ function saveGame() {
       characters: state.characters,
       classifications: state.classifications,
       support: state.support,
+      campusSeen: state.campusSeen || [],
       phoneMarks: state.phoneMarks || [],
       phoneVisited: state.phoneVisited || [],
       phoneDay: state.scene === "phone" ? phoneDay : state.phoneDay,
@@ -3975,6 +4266,7 @@ function loadGame() {
 
   state.classifications = data.classifications && typeof data.classifications === "object" ? data.classifications : {};
   state.support = Boolean(data.support);
+  state.campusSeen = Array.isArray(data.campusSeen) ? data.campusSeen.filter(id=>CAMPUS_RECORDS.some(r=>r.id===id)) : [];
   state.phoneMarks = Array.isArray(data.phoneMarks) ? data.phoneMarks.filter(id=>PHONE_MESSAGES.some(m=>m.id===id)) : [];
   state.phoneVisited = Array.isArray(data.phoneVisited) ? data.phoneVisited.filter(d=>PHONE_DATES.includes(d)) : [];
   state.phoneDay = data.phoneDay;
@@ -4140,7 +4432,7 @@ document.addEventListener("keydown", event => {
 
   }
 
-  if (currentScreen !== "game" || phoneDialog?.open) return;
+  if (currentScreen !== "game" || phoneDialog?.open || campusDialog?.open) return;
 
   if (!DOM.evidencePanel.hidden) return;
 
@@ -4360,6 +4652,158 @@ function closePhone() {
 }
 
 
+// V5.2 校園探索：虛構校園，資料為事件摘要，而非即時定位。
+const CAMPUS_BACKGROUNDS = {"campus_cafeteria.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221280%22%20height%3D%22470%22%20fill%3D%22%23d8cdb8%22%20%2F%3E%3Cpath%20d%3D%22M0%20470%20H1280%20V720%20H0Z%22%20fill%3D%22%23aaa28e%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%22180%22%20height%3D%22240%22%20fill%3D%22%23789d9d%22%20%2F%3E%3Crect%20x%3D%2288%22%20y%3D%2298%22%20width%3D%22164%22%20height%3D%22224%22%20fill%3D%22%23bfd3c0%22%20%2F%3E%3Cpath%20d%3D%22M170%2098%20V322%22%20stroke%3D%22%23789d9d%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%2290%22%20width%3D%22180%22%20height%3D%22240%22%20fill%3D%22%23789d9d%22%20%2F%3E%3Crect%20x%3D%22308%22%20y%3D%2298%22%20width%3D%22164%22%20height%3D%22224%22%20fill%3D%22%23bfd3c0%22%20%2F%3E%3Cpath%20d%3D%22M390%2098%20V322%22%20stroke%3D%22%23789d9d%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2290%22%20width%3D%22180%22%20height%3D%22240%22%20fill%3D%22%23789d9d%22%20%2F%3E%3Crect%20x%3D%22528%22%20y%3D%2298%22%20width%3D%22164%22%20height%3D%22224%22%20fill%3D%22%23bfd3c0%22%20%2F%3E%3Cpath%20d%3D%22M610%2098%20V322%22%20stroke%3D%22%23789d9d%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%2290%22%20width%3D%22180%22%20height%3D%22240%22%20fill%3D%22%23789d9d%22%20%2F%3E%3Crect%20x%3D%22748%22%20y%3D%2298%22%20width%3D%22164%22%20height%3D%22224%22%20fill%3D%22%23bfd3c0%22%20%2F%3E%3Cpath%20d%3D%22M830%2098%20V322%22%20stroke%3D%22%23789d9d%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%2290%22%20width%3D%22180%22%20height%3D%22240%22%20fill%3D%22%23789d9d%22%20%2F%3E%3Crect%20x%3D%22968%22%20y%3D%2298%22%20width%3D%22164%22%20height%3D%22224%22%20fill%3D%22%23bfd3c0%22%20%2F%3E%3Cpath%20d%3D%22M1050%2098%20V322%22%20stroke%3D%22%23789d9d%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221280%22%20height%3D%2242%22%20fill%3D%22%23827c6e%22%20%2F%3E%3Cg%3E%3Cpath%20d%3D%22M120%20470%20L110%20570%20M350%20470%20L360%20570%22%20stroke%3D%22%23515d56%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M100%20470%20H370%20L390%20512%20H80%20Z%22%20fill%3D%22%23b89d77%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22518%22%20width%3D%22254%22%20height%3D%2216%22%20fill%3D%22%237d8e80%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Cpath%20d%3D%22M520%20470%20L510%20570%20M750%20470%20L760%20570%22%20stroke%3D%22%23515d56%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M500%20470%20H770%20L790%20512%20H480%20Z%22%20fill%3D%22%23b89d77%22%2F%3E%3Crect%20x%3D%22508%22%20y%3D%22518%22%20width%3D%22254%22%20height%3D%2216%22%20fill%3D%22%237d8e80%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Cpath%20d%3D%22M920%20470%20L910%20570%20M1150%20470%20L1160%20570%22%20stroke%3D%22%23515d56%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M900%20470%20H1170%20L1190%20512%20H880%20Z%22%20fill%3D%22%23b89d77%22%2F%3E%3Crect%20x%3D%22908%22%20y%3D%22518%22%20width%3D%22254%22%20height%3D%2216%22%20fill%3D%22%237d8e80%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Cpath%20d%3D%22M270%20610%20L260%20710%20M500%20610%20L510%20710%22%20stroke%3D%22%23515d56%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M250%20610%20H520%20L540%20652%20H230%20Z%22%20fill%3D%22%23b89d77%22%2F%3E%3Crect%20x%3D%22258%22%20y%3D%22658%22%20width%3D%22254%22%20height%3D%2216%22%20fill%3D%22%237d8e80%22%2F%3E%3C%2Fg%3E%3Cg%3E%3Cpath%20d%3D%22M780%20610%20L770%20710%20M1010%20610%20L1020%20710%22%20stroke%3D%22%23515d56%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M760%20610%20H1030%20L1050%20652%20H740%20Z%22%20fill%3D%22%23b89d77%22%2F%3E%3Crect%20x%3D%22768%22%20y%3D%22658%22%20width%3D%22254%22%20height%3D%2216%22%20fill%3D%22%237d8e80%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "campus_library.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Cpath%20d%3D%22M0%20440%20Q220%20400%20490%20450%20T1280%20430%20V720%20H0Z%22%20fill%3D%22url%28%23grass%29%22%2F%3E%3Cpath%20d%3D%22M130%20720%20L470%20415%20H810%20L1150%20720%22%20fill%3D%22%23d5c8aa%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%22190%22%20width%3D%22910%22%20height%3D%22270%22%20fill%3D%22%23d6d7cf%22%20%2F%3E%3Crect%20x%3D%22165%22%20y%3D%22172%22%20width%3D%22950%22%20height%3D%2224%22%20fill%3D%22%237c989f%22%20%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22350%22%20width%3D%22130%22%20height%3D%22110%22%20fill%3D%22%23344c56%22%20%2F%3E%3Crect%20x%3D%22585%22%20y%3D%22360%22%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%238ba8ad%22%20%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22192%22%20width%3D%22340%22%20height%3D%2237%22%20rx%3D%223%22%20fill%3D%22%23f3e9d2%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22219%22%20text-anchor%3D%22middle%22%20font-size%3D%2223%22%20fill%3D%22%23324c4a%22%20font-family%3D%22sans-serif%22%3E%E5%9C%96%E6%9B%B8%E9%A4%A8%3C%2Ftext%3E%3Cg%20transform%3D%22translate%2890%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281180%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "campus_academic.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Cpath%20d%3D%22M0%20440%20Q220%20400%20490%20450%20T1280%20430%20V720%20H0Z%22%20fill%3D%22url%28%23grass%29%22%2F%3E%3Cpath%20d%3D%22M130%20720%20L470%20415%20H810%20L1150%20720%22%20fill%3D%22%23d5c8aa%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%22190%22%20width%3D%22910%22%20height%3D%22270%22%20fill%3D%22%23d1bca1%22%20%2F%3E%3Crect%20x%3D%22165%22%20y%3D%22172%22%20width%3D%22950%22%20height%3D%2224%22%20fill%3D%22%23aa8d73%22%20%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22350%22%20width%3D%22130%22%20height%3D%22110%22%20fill%3D%22%23344c56%22%20%2F%3E%3Crect%20x%3D%22585%22%20y%3D%22360%22%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%238ba8ad%22%20%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22192%22%20width%3D%22340%22%20height%3D%2237%22%20rx%3D%223%22%20fill%3D%22%23f3e9d2%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22219%22%20text-anchor%3D%22middle%22%20font-size%3D%2223%22%20fill%3D%22%23324c4a%22%20font-family%3D%22sans-serif%22%3E%E6%95%99%E5%AD%B8%E5%A4%A7%E6%A8%93%3C%2Ftext%3E%3Cg%20transform%3D%22translate%2890%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281180%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "campus_courtyard.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Cpath%20d%3D%22M0%20440%20Q220%20400%20490%20450%20T1280%20430%20V720%20H0Z%22%20fill%3D%22url%28%23grass%29%22%2F%3E%3Cpath%20d%3D%22M380%20720%20L560%20420%20H720%20L900%20720Z%22%20fill%3D%22%23d8ccb5%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22465%22%20rx%3D%22225%22%20ry%3D%2265%22%20fill%3D%22%23b6b9a6%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22453%22%20rx%3D%22200%22%20ry%3D%2246%22%20fill%3D%22%2383b5b5%22%2F%3E%3Cpath%20d%3D%22M640%20452%20Q565%20300%20640%20310%20Q715%20300%20640%20452%22%20stroke%3D%22%23d9efea%22%20stroke-width%3D%227%22%20fill%3D%22none%22%2F%3E%3Cg%20transform%3D%22translate%28160%20470%29%20scale%281.3%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28330%20470%29%20scale%281.3%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28950%20470%29%20scale%281.3%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281120%20470%29%20scale%281.3%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%22180%22%20y%3D%22510%22%20width%3D%22170%22%20height%3D%2218%22%20fill%3D%22%238f7152%22%20%2F%3E%3Crect%20x%3D%22930%22%20y%3D%22510%22%20width%3D%22170%22%20height%3D%2218%22%20fill%3D%22%238f7152%22%20%2F%3E%3C%2Fsvg%3E", "campus_sports.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Cpath%20d%3D%22M0%20440%20Q220%20400%20490%20450%20T1280%20430%20V720%20H0Z%22%20fill%3D%22url%28%23grass%29%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22555%22%20rx%3D%22590%22%20ry%3D%22185%22%20fill%3D%22%23af7360%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22555%22%20rx%3D%22400%22%20ry%3D%22116%22%20fill%3D%22%2382a76d%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22555%22%20rx%3D%22560%22%20ry%3D%22172%22%20stroke%3D%22%23f0d9ba%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22555%22%20rx%3D%22526%22%20ry%3D%22160%22%20stroke%3D%22%23f0d9ba%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22555%22%20rx%3D%22492%22%20ry%3D%22148%22%20stroke%3D%22%23f0d9ba%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22555%22%20rx%3D%22458%22%20ry%3D%22136%22%20stroke%3D%22%23f0d9ba%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M640%20450V665%20M430%20480H850V620H430Z%22%20stroke%3D%22%23dce7c9%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cg%20transform%3D%22translate%2890%20410%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28270%20410%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281010%20410%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281190%20410%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "campus_dorm.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22%2326374c%22%2F%3E%3Ccircle%20cx%3D%221090%22%20cy%3D%22100%22%20r%3D%2243%22%20fill%3D%22%23dcd3aa%22%2F%3E%3Cpath%20d%3D%22M0%20470H1280V720H0Z%22%20fill%3D%22%2343594d%22%2F%3E%3Cpath%20d%3D%22M130%20720%20L470%20415%20H810%20L1150%20720%22%20fill%3D%22%23d5c8aa%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%22190%22%20width%3D%22910%22%20height%3D%22270%22%20fill%3D%22%236c7885%22%20%2F%3E%3Crect%20x%3D%22165%22%20y%3D%22172%22%20width%3D%22950%22%20height%3D%2224%22%20fill%3D%22%23465469%22%20%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22350%22%20width%3D%22130%22%20height%3D%22110%22%20fill%3D%22%23344c56%22%20%2F%3E%3Crect%20x%3D%22585%22%20y%3D%22360%22%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%238ba8ad%22%20%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22192%22%20width%3D%22340%22%20height%3D%2237%22%20rx%3D%223%22%20fill%3D%22%23f3e9d2%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22219%22%20text-anchor%3D%22middle%22%20font-size%3D%2223%22%20fill%3D%22%23324c4a%22%20font-family%3D%22sans-serif%22%3E%E5%AD%B8%E7%94%9F%E5%AE%BF%E8%88%8D%3C%2Ftext%3E%3Cg%20transform%3D%22translate%2890%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281180%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%22234%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22339%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22444%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22549%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22654%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22759%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22864%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3Crect%20x%3D%22969%22%20y%3D%22235%22%20width%3D%2254%22%20height%3D%2246%22%20fill%3D%22%23e0ca95%22%20%2F%3E%3C%2Fsvg%3E", "campus_admin.svg": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a9c9d3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1dfb9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22grass%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238ba579%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23536f55%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Cpath%20d%3D%22M0%20440%20Q220%20400%20490%20450%20T1280%20430%20V720%20H0Z%22%20fill%3D%22url%28%23grass%29%22%2F%3E%3Cpath%20d%3D%22M130%20720%20L470%20415%20H810%20L1150%20720%22%20fill%3D%22%23d5c8aa%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%22190%22%20width%3D%22910%22%20height%3D%22270%22%20fill%3D%22%23bfcbbd%22%20%2F%3E%3Crect%20x%3D%22165%22%20y%3D%22172%22%20width%3D%22950%22%20height%3D%2224%22%20fill%3D%22%23768d7e%22%20%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22230%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22235%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20235V290%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22225%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M261%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22335%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M366%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22435%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M471%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22545%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M576%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22645%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22650%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M681%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22750%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22755%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M786%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22855%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22860%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M891%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22960%22%20y%3D%22330%22%20width%3D%2272%22%20height%3D%2265%22%20fill%3D%22%2363858b%22%20%2F%3E%3Crect%20x%3D%22965%22%20y%3D%22335%22%20width%3D%2262%22%20height%3D%2255%22%20fill%3D%22%23b1c6c5%22%20%2F%3E%3Cpath%20d%3D%22M996%20335V390%22%20stroke%3D%22%2363858b%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22350%22%20width%3D%22130%22%20height%3D%22110%22%20fill%3D%22%23344c56%22%20%2F%3E%3Crect%20x%3D%22585%22%20y%3D%22360%22%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%238ba8ad%22%20%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22192%22%20width%3D%22340%22%20height%3D%2237%22%20rx%3D%223%22%20fill%3D%22%23f3e9d2%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22219%22%20text-anchor%3D%22middle%22%20font-size%3D%2223%22%20fill%3D%22%23324c4a%22%20font-family%3D%22sans-serif%22%3E%E8%A1%8C%E6%94%BF%E5%A4%A7%E6%A8%93%E3%83%BB%E6%A0%A1%E5%AE%89%E4%B8%AD%E5%BF%83%3C%2Ftext%3E%3Cg%20transform%3D%22translate%2890%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281180%20510%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M0%200%20L-10%20-108%20L12%20-108%20L9%200%22%20fill%3D%22%23665d45%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-110%22%20rx%3D%2278%22%20ry%3D%2268%22%20fill%3D%22%2354765a%22%2F%3E%3Cellipse%20cx%3D%22-35%22%20cy%3D%22-136%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%237da275%22%2F%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%22-117%22%20rx%3D%2251%22%20ry%3D%2246%22%20fill%3D%22%23689267%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"};
+function enterCampusLocation(id){closeCampus();showScene("visit_"+id);}
+const CAMPUS_RECORDS = [
+ {id:"cafeteria",name:"學生餐廳",date:"9/17",time:"12:10",x:218,y:305,person:"both",source:"林予安、目擊者陳述",detail:"兩人表示在餐廳看見周承佑；目擊者未看到他進入餐廳的過程。",limit:"相遇陳述不能直接證明尾隨。"},
+ {id:"library",name:"圖書館",date:"9/18",time:"15:30",x:205,y:122,person:"both",source:"林予安陳述",detail:"林予安表示在圖書館附近看見周承佑，懷疑對方跟來。",limit:"進館順序尚未確認，後續可能有新資料。"},
+ {id:"academic",name:"教學大樓",date:"9/20",time:"17:20",x:575,y:109,person:"both",source:"林予安陳述",detail:"林予安離開教學區時表示看見周承佑。",limit:"雙方可能有正常校園動線重疊。"},
+ {id:"courtyard",name:"中央中庭",date:"9/21",time:"16:20",x:386,y:255,person:"both",source:"林予安初步陳述",detail:"她表示看見周承佑拿手機朝向自己。",limit:"是否實際拍攝、拍攝內容均尚未確認。"},
+ {id:"sports",name:"操場",date:"9/22",time:"18:00",x:172,y:490,person:"uncertain",source:"林予安陳述",detail:"林予安表示看到疑似周承佑的身影。",limit:"遠處人物身分及是否尾隨均待確認。"},
+ {id:"dorm",name:"學生宿舍",date:"9/24",time:"21:08",x:653,y:399,person:"p",source:"手機紀錄、林予安陳述",detail:"在宿舍收到後續訊息。",limit:"沒有資料顯示周承佑當時在宿舍。"},
+ {id:"admin",name:"行政大樓／校安中心",date:"9/25",time:"09:00",x:620,y:249,person:"p",source:"案件委託紀錄",detail:"校安中心建立案件B-017，開始整理資料。",limit:"校方初步受理不等於司法認定。"}
+];
+let campusDialog=null;
+let campusDate="all";
+let campusMode="both";
+let campusFocus="";
+const mapNS="http://www.w3.org/2000/svg";
+function mapEl(tag,attrs={},parent){
+ const e=document.createElementNS(mapNS,tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ if(parent)parent.append(e);return e;
+}
+function campusProgress(){
+ if(!Array.isArray(state.campusSeen))state.campusSeen=[];
+ return CAMPUS_RECORDS.filter(r=>state.campusSeen.includes(r.id)).length;
+}
+function closeCampus(){if(campusDialog?.open)campusDialog.close();}
+function initCampus(){
+ if(campusDialog)return;
+ const style=document.createElement("style");
+ style.textContent=`
+ #campus-investigation{background:#142333;color:#eef5ed;border:1px solid #54736c;border-radius:22px;padding:0;width:min(1190px,97vw);max-width:none;max-height:94dvh;overflow:auto;font:inherit;box-shadow:0 24px 70px #0009}
+ #campus-investigation::backdrop{background:#080f1be8;backdrop-filter:blur(6px)}
+ #campus-investigation button{font:inherit;cursor:pointer;color:inherit}
+ #campus-investigation button:disabled{opacity:.45;cursor:not-allowed}
+ #campus-investigation button:focus-visible,#campus-investigation svg [role=button]:focus-visible{outline:3px solid #e3cba0;outline-offset:2px}
+ .cp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid #324654}
+ .cp-head h2{margin:4px 0;font-size:1.2rem}.cp-kicker{color:#a8dfce;font-size:.72rem;letter-spacing:.14em}
+ .cp-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:16px;padding:16px}
+ .cp-mapbox{min-width:0}.cp-mapbox svg{width:100%;height:auto;display:block;border-radius:14px;background:#dbe7c7}
+ .cp-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}.cp-btn{background:#263b48;border:1px solid #506b72;border-radius:8px;padding:7px 10px;font-size:.8rem!important}
+ .cp-btn[aria-pressed=true]{background:#a8dfce;color:#142d28!important}
+ .cp-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.76rem;color:#c3d3d7;padding:8px 0}
+ .cp-side{display:grid;gap:10px;align-content:start}.cp-panel{background:#1b2d3c;border:1px solid #344c56;border-radius:13px;padding:13px}
+ .cp-panel h3{margin:0 0 8px;color:#a8dfce;font-size:1rem}.cp-panel p{margin:5px 0;line-height:1.65;font-size:.86rem}
+ .cp-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cp-list button{text-align:left}
+ .cp-action{background:#a8dfce!important;color:#142d28!important;border:0;border-radius:10px;padding:12px;font-weight:bold!important}
+ .cp-note{color:#e3cba0}.cp-hit{cursor:pointer}.cp-hit:hover .cp-pin,.cp-hit:focus .cp-pin{stroke:#fff;stroke-width:4}
+ @media(max-width:760px){.cp-layout{grid-template-columns:1fr;padding:10px}.cp-head{padding:10px}.cp-head h2{font-size:1rem}.cp-panel{padding:10px}}
+ `;
+ document.head.append(style);
+ campusDialog=makePhoneElement("dialog");campusDialog.id="campus-investigation";campusDialog.setAttribute("aria-labelledby","cp-title");
+ campusDialog.addEventListener("cancel",e=>e.preventDefault());document.body.append(campusDialog);
+}
+function drawCampus(){
+ const svg=mapEl("svg",{viewBox:"0 0 800 590",role:"group","aria-label":"青禾大學虛構校園導覽地圖"});
+ const rect=(x,y,w,h,fill,r=0,stroke="none",parent=svg)=>mapEl("rect",{x,y,width:w,height:h,rx:r,fill,stroke},parent);
+ const line=(d,stroke,width=1,extra={},parent=svg)=>mapEl("path",{d,stroke,"stroke-width":width,fill:"none","stroke-linecap":"round","stroke-linejoin":"round",...extra},parent);
+ const label=(x,y,t,size=12,fill="#31483d",parent=svg)=>{const e=mapEl("text",{x,y,"font-size":size,fill,"text-anchor":"middle","font-weight":"600"},parent);e.textContent=t;return e;};
+ const circle=(x,y,r,fill,parent=svg)=>mapEl("circle",{cx:x,cy:y,r,fill},parent);
+ rect(0,0,800,590,"#dce8cc",15);
+ rect(20,26,760,535,"#c9dcaf",24,"#9eb797");
+ // 外圍道路、校園主幹道、步行小徑。
+ for(const d of ["M30 565 H770","M53 36 V565","M748 36 V565","M55 194 H748","M55 358 H748","M388 38 V560","M318 358 V560"]){line(d,"#b3b8a2",25);line(d,"#f2e9d5",20);}
+ for(const d of ["M120 194 V356","M290 194 V226 H388","M490 194 V358","M570 358 V510 H748","M388 510 H570"]){line(d,"#e6ddc3",11);}
+ // 草坪、花圃與中央廣場
+ rect(95,44,235,125,"#bfd3a2",20);rect(455,44,245,125,"#c6d8ae",20);
+ rect(318,213,145,123,"#a9ca94",20);circle(386,255,47,"#e8deca");circle(386,255,34,"#9db9b8");circle(386,255,27,"#79b4bd");circle(386,255,8,"#e0e9d7");
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;circle(386+53*Math.cos(a),255+53*Math.sin(a),6,"#d3a3a0");}
+ // 操場細節
+ rect(83,390,220,148,"#ad705c",68,"#945744");
+ for(let i=0;i<4;i++)rect(90+i*5,397+i*5,206-i*10,134-i*10,"none",63-i*5,"#f3d7ba");
+ rect(116,424,154,80,"#81ac6e",37);
+ line("M193 424 V504 M130 438 H256 V490 H130 Z","#e5edce",1.5);circle(193,464,11,"none");mapEl("circle",{cx:193,cy:464,r:11,fill:"none",stroke:"#e5edce"},svg);
+ // 校舍以立體屋頂、側牆、入口與窗戶繪製
+ function building(x,y,w,h,roof,wall,name){
+   const g=mapEl("g",{},svg);rect(x+6,y+9,w,h,"#84967d",5,"none",g);
+   rect(x,y+11,w,h,wall,4,"#829086",g);rect(x,y,w,h-9,roof,4,"#728779",g);
+   rect(x+8,y+8,w-16,h-25,"none",2,"#ffffff88",g);
+   for(let i=0;i<Math.max(3,Math.floor(w/23));i++)rect(x+9+i*(w-18)/Math.max(3,Math.floor(w/23)),y+h-9,13,9,"#879b9d",1,"none",g);
+   rect(x+w/2-12,y+h-11,24,20,"#596f76",2,"none",g);
+   label(x+w/2,y+24,name,13,"#263d3b",g);
+ }
+ building(118,67,172,83,"#9fb6c0","#d7ddd7","圖書館");
+ building(470,55,211,94,"#c7ad91","#e8dcc7","教學大樓");
+ building(117,251,190,83,"#d4b98c","#eadbc1","學生餐廳");
+ building(530,210,174,72,"#b7c4ba","#e5e5d5","行政大樓");
+ building(597,376,118,69,"#b7a9c4","#e2d7e6","學生宿舍");
+ building(597,465,118,58,"#c7b6c7","#e6dbe6","宿舍 B 棟");
+ building(422,410,106,72,"#b4bfaa","#dfe4d4","活動中心");
+ // 自行車架、長椅、花園和樹蔭
+ for(let i=0;i<9;i++){rect(119+i*15,164,12,5,"#7d9692",2);circle(122+i*15,169,3,"#4f6a66");}
+ for(const [x,y] of [[335,223],[438,223],[335,310],[438,310],[490,328],[111,365],[558,155]]){rect(x-15,y,30,6,"#977a55",2);rect(x-12,y+6,3,4,"#5e6b55");rect(x+9,y+6,3,4,"#5e6b55");}
+ let seed=17;const rnd=()=>{seed=(seed*48271)%2147483647;return seed/2147483647;};
+ const trees=[];
+ for(let i=0;i<19;i++){trees.push([79+i*35,35],[79+i*35,550]);}
+ for(let i=0;i<13;i++){trees.push([30,65+i*38],[770,65+i*38]);}
+ for(const p of [[98,80],[98,140],[317,75],[317,142],[455,155],[702,65],[702,152],[90,222],[90,312],[312,270],[472,235],[470,302],[514,378],[545,441],[550,522],[341,420],[342,480],[105,377],[287,380],[711,325],[680,535]])trees.push(p);
+ for(const [x,y] of trees){const r=8+rnd()*6;circle(x+3,y+4,r,"#8ba18a");circle(x,y,r,"#648f5c");circle(x-3,y-3,r*.7,"#8fb778");}
+ // 校園門牌與指北針
+ rect(332,539,112,18,"#dae3c9",3);label(388,552,"青禾大學・正門",11);
+ line("M730 55 L730 29","#425d4b",2);mapEl("path",{d:"M730 24 L724 37 L730 34 L736 37 Z",fill:"#425d4b"},svg);label(730,20,"N",11);
+ label(400,17,"QINGHE UNIVERSITY  ·  CAMPUS GUIDE",11);
+ // 各地點是可點擊的 SVG 群組；點位只呈現現有陳述，不虛構連續追蹤路徑。
+ for(const r of CAMPUS_RECORDS){
+   const dateMatch=campusDate==="all"||campusDate===r.date;
+   const modeMatch=campusMode!=="r"||r.person==="both"||r.person==="uncertain";
+   const active=dateMatch&&modeMatch;
+   const g=mapEl("g",{class:"cp-hit",role:"button",tabindex:"0","aria-label":r.name+" "+r.date,"data-campus-id":r.id,opacity:active?1:.27},svg);
+   const boxes={library:[115,64,178,103],academic:[467,52,217,110],cafeteria:[114,248,196,103],courtyard:[318,207,145,131],sports:[79,387,228,155],dorm:[590,370,130,160],admin:[527,207,180,96]};
+   const z=boxes[r.id];rect(...z,"transparent",8,"none",g);
+   const seen=state.campusSeen.includes(r.id), selected=campusFocus===r.id;
+   const pin=mapEl("circle",{cx:r.x,cy:r.y,r:selected?14:11,fill:seen?"#397f70":"#335f7d",stroke:"#fff","stroke-width":selected?4:2,class:"cp-pin"},g);
+   label(r.x,r.y+4,seen?"✓":"!",13,"white",g);
+   if(active){
+     if(campusMode!=="r")circle(r.x-17,r.y-13,5,"#2778d8",g);
+     if(campusMode!=="p"&&r.person!=="p")circle(r.x+17,r.y-13,5,r.person==="uncertain"?"#9576af":"#d99131",g);
+   }
+   const click=()=>{enterCampusLocation(r.id);};
+   g.addEventListener("click",click);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();click();}});
+ }
+ return svg;
+}
+function renderCampus(){
+ initCampus();const count=campusProgress();campusDialog.replaceChildren();
+ const head=makePhoneElement("div","cp-head"),title=makePhoneElement("div"),h=makePhoneElement("h2",null,"青禾大學｜校園探索");h.id="cp-title";
+ title.append(makePhoneElement("div","cp-kicker","CASE B-017 / CHAPTER 02"),h);
+ head.append(title,phoneButton("儲存並返回主選單","cp-btn",()=>{saveGame();closeCampus();returnHome();}));
+ const layout=makePhoneElement("div","cp-layout"),mapbox=makePhoneElement("div","cp-mapbox");
+ const dates=makePhoneElement("div","cp-filters");
+ for(const d of ["all",...CAMPUS_RECORDS.map(r=>r.date)]){
+ const b=phoneButton(d==="all"?"全部日期":d,"cp-btn",()=>{campusDate=d;renderCampus();});b.setAttribute("aria-pressed",String(campusDate===d));dates.append(b);}
+ const modes=makePhoneElement("div","cp-filters");
+ for(const [mode,n] of [["both","雙方紀錄"],["p","林予安"],["r","周承佑"]]){
+ const b=phoneButton(n,"cp-btn",()=>{campusMode=mode;renderCampus();});b.setAttribute("aria-pressed",String(campusMode===mode));modes.append(b);}
+ mapbox.append(dates,modes,drawCampus(),makePhoneElement("div","cp-legend","🔵 林予安紀錄　🟠 周承佑相關陳述　🟣 身分未確認　✓ 已探索"));
+ mapbox.append(makePhoneElement("div","cp-legend","依日期呈現事件位置；未取得連續移動資料，不將不同日期的點連成已證實的路線。"));
+ const side=makePhoneElement("div","cp-side"),mission=makePhoneElement("div","cp-panel");
+ mission.append(makePhoneElement("h3",null,"調查任務 "+count+"/7"),makePhoneElement("p",null,"點擊建築進入場景，閱讀訪談及線索；完成後返回地圖。探索全部地點才能保存紀錄。"));
+ const info=makePhoneElement("div","cp-panel"),r=CAMPUS_RECORDS.find(x=>x.id===campusFocus);
+ if(r)info.append(makePhoneElement("h3",null,r.name),makePhoneElement("p",null,r.date+" "+r.time+"｜"+r.source),makePhoneElement("p",null,r.detail),makePhoneElement("p","cp-note",r.limit));
+ else info.append(makePhoneElement("h3",null,"選擇地點"),makePhoneElement("p",null,"點擊校舍即可進入該地點的背景與角色對話。"));
+ const list=makePhoneElement("div","cp-list");
+ CAMPUS_RECORDS.forEach(r=>list.append(phoneButton((state.campusSeen.includes(r.id)?"✓ ":"")+r.name,"cp-btn",()=>{enterCampusLocation(r.id);})));
+ const submit=phoneButton("保存校園紀錄並繼續","cp-action",()=>{if(campusProgress()!==7)return;collectEvidence("campus_records");closeCampus();showScene("witness_scene");});submit.disabled=count!==7;
+ side.append(mission,info,list,submit);layout.append(mapbox,side);campusDialog.append(head,layout);
+}
+function openCampus(){
+ stopTyping();DOM.nextBtn.hidden=true;DOM.choices.replaceChildren();campusProgress();campusDate="all";campusMode="both";campusFocus="";renderCampus();if(!campusDialog.open)campusDialog.showModal();
+}
+
+
 init();
 
 
@@ -4374,82 +4818,4 @@ function evaluateReport(report) {
   if (state.evidence.includes("delayed_record") && !state.support && !state.evidence.includes("preservation")) return showScene("ending_delayed");
   if (report === "balanced" && accurate === 8 && state.support && state.evidence.includes("cctv")) return showScene("ending_good");
   showScene("ending_incomplete");
-}
-
-
-/* =========================================
-   陳以晴角色立繪整合
-========================================= */
-
-CHARACTERS.chen_yiqing = {
-  name: "陳以晴",
-  color: "#e3cba0",
-  defaultOutfit: "outfit_01",
-  defaultExpression: "neutral",
-
-  outfits: {
-    outfit_01: "黃色大學T"
-  }
-};
-
-
-/* 目擊者訪談立繪 */
-
-[
-  "witness_scene",
-  "photo_witness_scene",
-  "review_witness"
-].forEach(sceneId => {
-
-  const scene = STORY[sceneId];
-
-  if (!scene) return;
-
-  scene.lines.forEach(line => {
-
-    if (line.speaker === "目擊者") {
-
-      delete line.speaker;
-
-      line.character = "chen_yiqing";
-      line.outfit = "outfit_01";
-      line.position = "right";
-
-      line.expression =
-        sceneId === "review_witness"
-          ? "neutral"
-          : "serious";
-
-    }
-
-  });
-
-});
-
-
-/* 校園餐廳雙人對話 */
-
-if (STORY.visit_cafeteria) {
-
-  const lines = STORY.visit_cafeteria.lines;
-
-  lines.forEach(line => {
-
-    if (line.character === "lin_yuan") {
-      line.position = "left";
-    }
-
-  });
-
-  lines.splice(lines.length - 1, 0, {
-
-    character: "chen_yiqing",
-    outfit: "outfit_01",
-    expression: "serious",
-    position: "right",
-
-    text: "我當時已經坐在餐廳裡，有看見他在附近，但沒看見他進來的過程。"
-
-  });
-
 }
