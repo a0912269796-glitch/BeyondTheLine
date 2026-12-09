@@ -59,7 +59,25 @@ const CHARACTERS = {
 
   }
 
-  // 未來其他角色新增在這裡
+chen_yiqing: {
+
+  name: "陳以晴",
+
+  color: "#e3cba0",
+
+  defaultOutfit: "outfit_01",
+
+  defaultExpression: "neutral",
+
+  outfits: {
+
+    outfit_01: "黃色大學T"
+
+  }
+
+}
+
+ 未來角色新增到這裡
 
 };
 
