@@ -59,23 +59,7 @@ const CHARACTERS = {
 
   }
 
-chen_yiqing: {
 
-  name: "陳以晴",
-
-  color: "#e3cba0",
-
-  defaultOutfit: "outfit_01",
-
-  defaultExpression: "neutral",
-
-  outfits: {
-
-    outfit_01: "黃色大學T"
-
-  }
-
-}
 
  
 
@@ -4390,4 +4374,82 @@ function evaluateReport(report) {
   if (state.evidence.includes("delayed_record") && !state.support && !state.evidence.includes("preservation")) return showScene("ending_delayed");
   if (report === "balanced" && accurate === 8 && state.support && state.evidence.includes("cctv")) return showScene("ending_good");
   showScene("ending_incomplete");
+}
+
+
+/* =========================================
+   陳以晴角色立繪整合
+========================================= */
+
+CHARACTERS.chen_yiqing = {
+  name: "陳以晴",
+  color: "#e3cba0",
+  defaultOutfit: "outfit_01",
+  defaultExpression: "neutral",
+
+  outfits: {
+    outfit_01: "黃色大學T"
+  }
+};
+
+
+/* 目擊者訪談立繪 */
+
+[
+  "witness_scene",
+  "photo_witness_scene",
+  "review_witness"
+].forEach(sceneId => {
+
+  const scene = STORY[sceneId];
+
+  if (!scene) return;
+
+  scene.lines.forEach(line => {
+
+    if (line.speaker === "目擊者") {
+
+      delete line.speaker;
+
+      line.character = "chen_yiqing";
+      line.outfit = "outfit_01";
+      line.position = "right";
+
+      line.expression =
+        sceneId === "review_witness"
+          ? "neutral"
+          : "serious";
+
+    }
+
+  });
+
+});
+
+
+/* 校園餐廳雙人對話 */
+
+if (STORY.visit_cafeteria) {
+
+  const lines = STORY.visit_cafeteria.lines;
+
+  lines.forEach(line => {
+
+    if (line.character === "lin_yuan") {
+      line.position = "left";
+    }
+
+  });
+
+  lines.splice(lines.length - 1, 0, {
+
+    character: "chen_yiqing",
+    outfit: "outfit_01",
+    expression: "serious",
+    position: "right",
+
+    text: "我當時已經坐在餐廳裡，有看見他在附近，但沒看見他進來的過程。"
+
+  });
+
 }
