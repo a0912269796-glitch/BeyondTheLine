@@ -2423,3 +2423,11 @@ img {
 /* =========================================
    END OF STYLE.CSS
 ========================================= */
+
+/* 陳以晴立繪比例調整 */
+
+.character-sprite[alt="陳以晴"] {
+  scale: 1.95;
+  transform-origin: center top;
+  object-position: center top;
+}
