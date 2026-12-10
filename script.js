@@ -22,7 +22,7 @@ const CONFIG = {
 
   characterPath: "角色立繪/",
 
-  backgroundPath: "場景背景/"
+  backgroundPath: "場景圖/"
 
 };
 
