@@ -2,7 +2,7 @@
 /* =========================================
    界線之外 BEYOND THE LINE
    Visual Novel Engine
-   Version 2.0
+   Version 5.3.0
 ========================================= */
 
 "use strict";
@@ -22,7 +22,7 @@ const CONFIG = {
 
   characterPath: "角色立繪/",
 
-  backgroundPath: "images/backgrounds/"
+  backgroundPath: "場景背景/"
 
 };
 
@@ -58,6 +58,22 @@ const CHARACTERS = {
     defaultExpression: "neutral",
     outfits: { outfit_01: "黃色大學T" }
   }
+  ,zhou_chengyou: {
+    name: "周承佑", color: "#607DAB", defaultOutfit: "outfit_01",
+    defaultExpression: "neutral", outfits: { outfit_01: "深藍色大學T" }
+  },
+  campus_officer: {
+    name: "校安人員", assetFolder: "campus", color: "#78968D", defaultOutfit: "outfit_01",
+    defaultExpression: "neutral", outfits: { outfit_01: "灰藍色襯衫" }
+  },
+  counselor: {
+    name: "輔導人員", color: "#92B995", defaultOutfit: "outfit_01",
+    defaultExpression: "neutral", outfits: { outfit_01: "米白色針織外套" }
+  },
+  police_officer: {
+    name: "警方人員", assetFolder: "police", color: "#426B8E", defaultOutfit: "outfit_01",
+    defaultExpression: "neutral", outfits: { outfit_01: "藏青色制服" }
+  }
   // 未來其他角色新增在這裡
 
 };
@@ -80,6 +96,8 @@ const EXPRESSIONS = {
   happy: "開心",
 
   serious: "嚴肅",
+
+  concerned: "擔憂",
 
   surprised: "驚訝",
 
@@ -158,7 +176,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "學生宿舍",
     "time": "9/24 21:08",
-    "background": null,
+    "background": "dorm_room.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -189,11 +207,15 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "校安中心",
     "time": "9/25 09:00",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "調查員，案件B-017涉及拒絕後聯絡與校園相遇。你的任務是釐清事實、辨識風險並提出協助建議，不是判定誰有罪。"
+        "text": "調查員，案件B-017涉及拒絕後聯絡與校園相遇。你的任務是釐清事實、辨識風險並提出協助建議，不是判定誰有罪。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "neutral",
+        "position": "center"
       }
     ],
     "choices": [
@@ -218,7 +240,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "校安中心",
     "time": "9/25 09:00",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -231,7 +253,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "校安中心",
     "time": "9/25 09:00",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -244,7 +266,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "校安中心",
     "time": "9/25 09:00",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -257,7 +279,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "訪談室",
     "time": "09:20",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查員",
@@ -286,7 +308,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "案件分析室",
     "time": "09:40",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -360,11 +382,15 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "案件分析室",
     "time": "10:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "目前能確認什麼？"
+        "text": "目前能確認什麼？",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "center"
       }
     ],
     "choices": [
@@ -389,7 +415,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "案件分析室",
     "time": "10:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -402,7 +428,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "案件分析室",
     "time": "10:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -415,7 +441,7 @@ const STORY = {
     "chapter": "第一章・未讀訊息",
     "location": "案件分析室",
     "time": "10:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -428,7 +454,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "校園",
     "time": "10:30",
-    "background": null,
+    "background": "campus_gate.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -451,7 +477,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "校園地點紀錄",
     "time": "10:40",
-    "background": null,
+    "background": "campus_gate.png",
     "lines": [
       {
         "speaker": "系統",
@@ -492,7 +518,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "學生餐廳",
     "time": "11:15",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查員",
@@ -528,7 +554,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "學生餐廳",
     "time": "11:15",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -541,7 +567,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "學生餐廳",
     "time": "11:15",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -554,7 +580,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "學生餐廳",
     "time": "11:15",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -567,7 +593,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "圖書館",
     "time": "11:40",
-    "background": null,
+    "background": "library.png",
     "lines": [
       {
         "character": "lin_yuan",
@@ -594,7 +620,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "分析室",
     "time": "12:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -618,7 +644,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "分析室",
     "time": "12:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -631,7 +657,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "分析室",
     "time": "12:00",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -644,7 +670,7 @@ const STORY = {
     "chapter": "第二章・揮之不去的身影",
     "location": "分析室",
     "time": "12:10",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "character": "lin_yuan",
@@ -667,7 +693,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "訪談室",
     "time": "13:30",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "character": "lin_yuan",
@@ -692,7 +718,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "學生餐廳",
     "time": "14:10",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "text": "我有看見他拿手機，但距離遠，沒看到畫面。",
@@ -724,7 +750,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "學生餐廳",
     "time": "14:10",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -737,7 +763,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "學生餐廳",
     "time": "14:10",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -750,7 +776,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "學生餐廳",
     "time": "14:10",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -763,11 +789,15 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "校安中心",
     "time": "14:30",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "下一步如何查證？"
+        "text": "下一步如何查證？",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "center"
       }
     ],
     "choices": [
@@ -792,7 +822,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "校安中心",
     "time": "14:30",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -805,7 +835,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "校安中心",
     "time": "14:30",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -818,7 +848,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "校安中心",
     "time": "14:30",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -831,7 +861,7 @@ const STORY = {
     "chapter": "第三章・鏡頭背後",
     "location": "分析室",
     "time": "14:50",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -852,16 +882,20 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "輔導中心",
     "time": "15:00",
-    "background": null,
+    "background": "counseling_room.png",
     "lines": [
       {
         "speaker": "輔導人員",
-        "text": "生活有受到什麼影響嗎？"
+        "text": "生活有受到什麼影響嗎？",
+        "character": "counselor",
+        "outfit": "outfit_01",
+        "expression": "concerned",
+        "position": "right"
       },
       {
         "character": "lin_yuan",
         "expression": "serious",
-        "position": "center",
+        "position": "left",
         "text": "我不太敢獨自到圖書館，看到手機通知也會緊張。"
       },
       {
@@ -883,7 +917,7 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "校安中心",
     "time": "15:15",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "系統",
@@ -913,7 +947,7 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "校安中心",
     "time": "15:30",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "調查員",
@@ -921,12 +955,16 @@ const STORY = {
       },
       {
         "speaker": "校安人員",
-        "text": "只能在權限與必要範圍內處理，不可任意取得他人設備。"
+        "text": "只能在權限與必要範圍內處理，不可任意取得他人設備。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right"
       },
       {
         "character": "lin_yuan",
         "expression": "serious",
-        "position": "center",
+        "position": "left",
         "text": "至少我不用一直靠記憶回想。"
       }
     ],
@@ -944,11 +982,15 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "校安中心",
     "time": "16:00",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "圖書館時間可能與原推論不同。保存請求不保證取得所有資料。"
+        "text": "圖書館時間可能與原推論不同。保存請求不保證取得所有資料。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "center"
       }
     ],
     "choices": [
@@ -970,7 +1012,7 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "宿舍",
     "time": "9/25 晚間",
-    "background": null,
+    "background": "dorm_room.png",
     "lines": [
       {
         "character": "lin_yuan",
@@ -999,7 +1041,7 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "宿舍",
     "time": "10/2 18:30",
-    "background": null,
+    "background": "dorm_room.png",
     "lines": [
       {
         "speaker": "關係人｜訊息",
@@ -1055,22 +1097,26 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "學務處",
     "time": "後續訪談",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "character": "lin_yuan",
         "expression": "serious",
-        "position": "center",
+        "position": "left",
         "text": "大學到底應該找誰？"
       },
       {
         "speaker": "校安人員",
-        "text": "校安中心或學務處可協調安全，導師與系辦可協助就學，輔導中心提供支持，也可詢問性平相關窗口。實際分工依各校而異。"
+        "text": "校安中心或學務處可協調安全，導師與系辦可協助就學，輔導中心提供支持，也可詢問性平相關窗口。實際分工依各校而異。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "neutral",
+        "position": "right"
       },
       {
         "character": "lin_yuan",
         "expression": "serious",
-        "position": "center",
+        "position": "left",
         "text": "我希望能正常上課。"
       }
     ],
@@ -1089,11 +1135,15 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "學務處",
     "time": "後續處理",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "校方協助不能取代刑事調查。我們已依程序核對圖書館出入摘要，並取得關係人說明。"
+        "text": "校方協助不能取代刑事調查。我們已依程序核對圖書館出入摘要，並取得關係人說明。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "center"
       }
     ],
     "choices": [
@@ -1119,17 +1169,21 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "警察機關",
     "time": "報案當日",
-    "background": null,
+    "background": "police_station.png",
     "lines": [
       {
         "character": "lin_yuan",
         "expression": "serious",
-        "position": "center",
+        "position": "left",
         "text": "需要先證明所有事情才能報案嗎？"
       },
       {
         "speaker": "警方人員",
-        "text": "不必自行完成調查。我們會受理、記錄、調查及說明權利。"
+        "text": "不必自行完成調查。我們會受理、記錄、調查及說明權利。",
+        "character": "police_officer",
+        "outfit": "outfit_01",
+        "expression": "neutral",
+        "position": "right"
       },
       {
         "speaker": "調查員",
@@ -1137,7 +1191,11 @@ const STORY = {
       },
       {
         "speaker": "警方人員",
-        "text": "我們也會評估妳的安全需求。"
+        "text": "我們也會評估妳的安全需求。",
+        "character": "police_officer",
+        "outfit": "outfit_01",
+        "expression": "happy",
+        "position": "right"
       }
     ],
     "choices": [
@@ -1155,25 +1213,37 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "警察機關",
     "time": "法律說明",
-    "background": null,
+    "background": "police_station.png",
     "lines": [
       {
         "speaker": "警方人員",
-        "text": "跟騷法第3條須綜合特定對象、反覆或持續、違反意願、性或性別關聯、法定行為類型及畏怖與生活影響。本案採第1項架構。"
+        "text": "跟騷法第3條須綜合特定對象、反覆或持續、違反意願、性或性別關聯、法定行為類型及畏怖與生活影響。本案採第1項架構。",
+        "character": "police_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right"
       },
       {
         "speaker": "警方人員",
-        "text": "依第4條，受理後應調查、記錄及告知權利；經調查有犯罪嫌疑時依法核發書面告誡，必要時採其他保護措施。"
+        "text": "依第4條，受理後應調查、記錄及告知權利；經調查有犯罪嫌疑時依法核發書面告誡，必要時採其他保護措施。",
+        "character": "police_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right"
       },
       {
         "character": "lin_yuan",
         "expression": "serious",
-        "position": "center",
+        "position": "left",
         "text": "報案就有保護令嗎？"
       },
       {
         "speaker": "警方人員",
-        "text": "不是。依第5條，告誡後兩年內再有跟騷行為，可依法聲請保護令；警方、檢察官也有聲請權。法院依第12條審理事實及必要性。"
+        "text": "不是。依第5條，告誡後兩年內再有跟騷行為，可依法聲請保護令；警方、檢察官也有聲請權。法院依第12條審理事實及必要性。",
+        "character": "police_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "right"
       },
       {
         "speaker": "系統",
@@ -1186,11 +1256,15 @@ const STORY = {
     "chapter": "第四章・界線與選擇",
     "location": "警察機關",
     "time": "數日後",
-    "background": null,
+    "background": "police_station.png",
     "lines": [
       {
         "speaker": "警方人員",
-        "text": "我們取得圖書館時間摘要與關係人說明，部分時間與原先推測不同。偷拍仍未確認。"
+        "text": "我們取得圖書館時間摘要與關係人說明，部分時間與原先推測不同。偷拍仍未確認。",
+        "character": "police_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "center"
       }
     ],
     "choices": [
@@ -1208,7 +1282,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "後續調查",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1225,7 +1299,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "時間比對",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1258,7 +1332,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "時間比對",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -1271,7 +1345,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "時間比對",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -1284,7 +1358,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "時間比對",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查指引",
@@ -1297,7 +1371,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "時間比對",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查員",
@@ -1310,7 +1384,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "學生餐廳",
     "time": "補充訪談",
-    "background": null,
+    "background": "cafeteria.png",
     "lines": [
       {
         "text": "我再確認一次：我只看到他拿手機，沒看到拍攝結果。",
@@ -1338,7 +1412,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "補充紀錄",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1355,11 +1429,15 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "補充紀錄",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "關係人｜陳述",
-        "text": "我看到拒絕訊息了，但還是想解釋。圖書館那次我本來就在裡面。中庭我有拿手機，但沒有拍她。"
+        "text": "我看到拒絕訊息了，但還是想解釋。圖書館那次我本來就在裡面。中庭我有拿手機，但沒有拍她。",
+        "character": "zhou_chengyou",
+        "outfit": "outfit_01",
+        "expression": "neutral",
+        "position": "center"
       },
       {
         "speaker": "調查員",
@@ -1372,7 +1450,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "補充紀錄",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "調查員",
@@ -1385,7 +1463,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "證據判讀",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1398,7 +1476,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1448,7 +1526,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1470,7 +1548,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1492,7 +1570,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1514,7 +1592,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1536,7 +1614,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1586,7 +1664,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1608,7 +1686,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1630,7 +1708,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1652,7 +1730,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1674,7 +1752,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1724,7 +1802,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1746,7 +1824,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1768,7 +1846,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1790,7 +1868,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1812,7 +1890,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1862,7 +1940,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1884,7 +1962,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1906,7 +1984,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1928,7 +2006,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -1950,7 +2028,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2000,7 +2078,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2022,7 +2100,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2044,7 +2122,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2066,7 +2144,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2088,7 +2166,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2138,7 +2216,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2160,7 +2238,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2182,7 +2260,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2204,7 +2282,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2226,7 +2304,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2276,7 +2354,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2298,7 +2376,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2320,7 +2398,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2342,7 +2420,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2364,7 +2442,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "補充分類",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2381,7 +2459,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2431,7 +2509,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2453,7 +2531,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2475,7 +2553,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2497,7 +2575,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2519,7 +2597,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "分類任務",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2569,7 +2647,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2591,7 +2669,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2613,7 +2691,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2635,7 +2713,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "調查桌",
     "time": "判讀回饋",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2657,7 +2735,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "校安中心",
     "time": "最後訪談",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "character": "lin_yuan",
@@ -2686,7 +2764,7 @@ const STORY = {
     "chapter": "第五章・拼湊真相",
     "location": "分析室",
     "time": "提交報告",
-    "background": null,
+    "background": "investigation_room.png",
     "lines": [
       {
         "speaker": "系統",
@@ -2720,7 +2798,7 @@ const STORY = {
     "chapter": "終章・界線之外",
     "location": "青禾大學",
     "time": "終章",
-    "background": null,
+    "background": "campus_gate.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -2761,11 +2839,15 @@ const STORY = {
     "chapter": "終章・界線之外",
     "location": "青禾大學",
     "time": "終章",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "部分資料仍不足，但協助不必停止。"
+        "text": "部分資料仍不足，但協助不必停止。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "concerned",
+        "position": "center"
       },
       {
         "speaker": "旁白",
@@ -2796,7 +2878,7 @@ const STORY = {
     "chapter": "終章・界線之外",
     "location": "青禾大學",
     "time": "終章",
-    "background": null,
+    "background": "campus_gate.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -2837,11 +2919,15 @@ const STORY = {
     "chapter": "終章・界線之外",
     "location": "青禾大學",
     "time": "終章",
-    "background": null,
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "校安人員",
-        "text": "報告部分結論超出證據支持範圍，請重新檢視。"
+        "text": "報告部分結論超出證據支持範圍，請重新檢視。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "serious",
+        "position": "center"
       },
       {
         "speaker": "旁白",
@@ -2872,7 +2958,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "學生餐廳",
     "time": "9/17 12:10",
-    "background": "campus_cafeteria.svg",
+    "background": "cafeteria.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -2922,7 +3008,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "圖書館",
     "time": "9/18 15:30",
-    "background": "campus_library.svg",
+    "background": "library.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -2961,7 +3047,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "教學大樓",
     "time": "9/20 17:20",
-    "background": "campus_academic.svg",
+    "background": "academic_building.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -2994,7 +3080,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "中央中庭",
     "time": "9/21 16:20",
-    "background": "campus_courtyard.svg",
+    "background": "courtyard.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -3033,7 +3119,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "操場",
     "time": "9/22 18:00",
-    "background": "campus_sports.svg",
+    "background": "sports_field.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -3072,7 +3158,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "學生宿舍",
     "time": "9/24 21:08",
-    "background": "campus_dorm.svg",
+    "background": "dorm_exterior.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -3111,7 +3197,7 @@ const STORY = {
     "chapter": "第二章・校園探索",
     "location": "行政大樓／校安中心",
     "time": "9/25 09:00",
-    "background": "campus_admin.svg",
+    "background": "campus_security.png",
     "lines": [
       {
         "speaker": "旁白",
@@ -3119,7 +3205,11 @@ const STORY = {
       },
       {
         "speaker": "校安人員",
-        "text": "案件 B-017 已建立。我們會依程序協助整理資訊。"
+        "text": "案件 B-017 已建立。我們會依程序協助整理資訊。",
+        "character": "campus_officer",
+        "outfit": "outfit_01",
+        "expression": "neutral",
+        "position": "center"
       },
       {
         "speaker": "調查員",
@@ -3270,7 +3360,7 @@ function getSpritePath(character, outfit, expression) {
 
     CONFIG.characterPath +
 
-    character + "/" +
+    (CHARACTERS[character]?.assetFolder || character) + "/" +
 
     outfit + "/" +
 
@@ -3681,6 +3771,11 @@ function setBackground(filename) {
   if (!filename) return;
 
   const path = CAMPUS_BACKGROUNDS[filename] || CONFIG.backgroundPath + filename;
+  const legacy = { "cafeteria.png":"campus_cafeteria.svg", "library.png":"campus_library.svg",
+    "academic_building.png":"campus_academic.svg","courtyard.png":"campus_courtyard.svg",
+    "sports_field.png":"campus_sports.svg","dorm_exterior.png":"campus_dorm.svg",
+    "campus_security.png":"campus_admin.svg" };
+  const sceneFallback = CAMPUS_BACKGROUNDS[legacy[filename]];
 
   const testImage = new Image();
 
@@ -3704,6 +3799,11 @@ function setBackground(filename) {
 
     DOM.defaultScene.hidden = false;
 
+    if (sceneFallback) {
+      DOM.background.src = sceneFallback;
+      DOM.background.hidden = false;
+      DOM.defaultScene.hidden = true;
+    }
     console.warn("找不到背景圖片：", path);
 
   };
