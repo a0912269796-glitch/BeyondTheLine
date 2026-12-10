@@ -20,7 +20,7 @@ const CONFIG = {
 
   startScene: "start",
 
-  characterPath: "images/characters/",
+  characterPath: "角色立繪/",
 
   backgroundPath: "images/backgrounds/"
 
@@ -45,15 +45,7 @@ const CHARACTERS = {
 
     outfits: {
 
-      outfit_01: "紫色大學T",
-
-      outfit_02: "米白色針織毛衣",
-
-      outfit_03: "黑色連帽大學T",
-
-      outfit_04: "淡紫色針織外套",
-
-      outfit_05: "深藍色長袖襯衫"
+      outfit_01: "紫色大學T"
 
     }
 
@@ -3397,7 +3389,7 @@ function showCharacter(
 
   }
 
-  outfit = outfit || info.defaultOutfit;
+  outfit = Object.hasOwn(info.outfits, outfit) ? outfit : info.defaultOutfit;
 
   expression = expression || info.defaultExpression;
 
