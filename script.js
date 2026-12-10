@@ -2,7 +2,7 @@
 /* =========================================
    界線之外 BEYOND THE LINE
    Visual Novel Engine
-   Version 5.3.0
+   Version 5.3.2
 ========================================= */
 
 "use strict";
@@ -3329,7 +3329,7 @@ const POSITIONS = ["left", "center", "right"];
 function showScreen(screen) {
 
   currentScreen = screen;
-  if (screen !== "game") { closePhone(); closeCampus(); }
+  if (screen !== "game") { backgroundToken++; sceneLoading = false; closePhone(); closeCampus(); }
 
   DOM.menu.hidden = screen !== "menu";
 
@@ -3759,57 +3759,86 @@ function updateCharacter(line) {
 ========================================= */
 
 let backgroundToken = 0;
+let sceneLoading = false;
+let activeBackground = "";
+const backgroundCache = new Map();
+const backgroundLegacy = {
+  "cafeteria.png":"campus_cafeteria.svg", "library.png":"campus_library.svg",
+  "academic_building.png":"campus_academic.svg", "courtyard.png":"campus_courtyard.svg",
+  "sports_field.png":"campus_sports.svg", "dorm_exterior.png":"campus_dorm.svg",
+  "campus_security.png":"campus_admin.svg"
+};
 
-function setBackground(filename) {
+function backgroundURL(filename) {
+  return CAMPUS_BACKGROUNDS[filename] || CONFIG.backgroundPath + filename;
+}
 
+// 共用載入中的圖片與已解碼圖片，避免同一張重複下載。
+function getBackground(filename) {
+  if (backgroundCache.has(filename)) return backgroundCache.get(filename);
+  const image = new Image();
+  let timer;
+  const entry = {image, ready: false, promise: null};
+  entry.promise = new Promise(resolve => {
+    let settled = false;
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      entry.ready = ok;
+      if (!ok && backgroundCache.get(filename) === entry) backgroundCache.delete(filename);
+      resolve(ok);
+    }
+    image.onload = () => {
+      if (typeof image.decode === "function") image.decode().then(() => finish(true), () => finish(true));
+      else finish(true);
+    };
+    image.onerror = () => finish(false);
+    timer = setTimeout(() => finish(false), 12000);
+    image.src = backgroundURL(filename);
+  });
+  backgroundCache.set(filename, entry);
+  return entry;
+}
+
+// 主選單先載入開場，再以低併發預載其他場景。
+function preloadBackgrounds() {
+  const files = [...new Set(Object.values(STORY).map(scene => scene.background).filter(Boolean))];
+  const first = STORY[CONFIG.startScene].background;
+  const priority = [first, "campus_security.png", "investigation_room.png", "campus_gate.png"];
+  const queue = [...new Set([...priority, ...files])].filter(Boolean);
+  async function worker() {
+    while (queue.length) await getBackground(queue.shift()).promise;
+  }
+  worker(); worker();
+}
+
+function setBackground(filename, onReady = () => {}) {
   const token = ++backgroundToken;
-
-  DOM.background.hidden = true;
-
-  DOM.defaultScene.hidden = false;
-
-  if (!filename) return;
-
-  const path = CAMPUS_BACKGROUNDS[filename] || CONFIG.backgroundPath + filename;
-  const legacy = { "cafeteria.png":"campus_cafeteria.svg", "library.png":"campus_library.svg",
-    "academic_building.png":"campus_academic.svg","courtyard.png":"campus_courtyard.svg",
-    "sports_field.png":"campus_sports.svg","dorm_exterior.png":"campus_dorm.svg",
-    "campus_security.png":"campus_admin.svg" };
-  const sceneFallback = CAMPUS_BACKGROUNDS[legacy[filename]];
-
-  const testImage = new Image();
-
-  testImage.onload = function () {
-
+  function display(path, name) {
     if (token !== backgroundToken) return;
-
-    DOM.background.src = path;
-
-    DOM.background.hidden = false;
-
-    DOM.defaultScene.hidden = true;
-
-  };
-
-  testImage.onerror = function () {
-
-    if (token !== backgroundToken) return;
-
-    DOM.background.hidden = true;
-
-    DOM.defaultScene.hidden = false;
-
-    if (sceneFallback) {
-      DOM.background.src = sceneFallback;
+    if (path) {
+      DOM.background.src = path;
       DOM.background.hidden = false;
       DOM.defaultScene.hidden = true;
+      activeBackground = name;
+    } else {
+      DOM.background.hidden = true;
+      DOM.defaultScene.hidden = false;
+      activeBackground = "";
     }
-    console.warn("找不到背景圖片：", path);
-
-  };
-
-  testImage.src = path;
-
+    onReady();
+  }
+  if (!filename) return display("", "");
+  if (filename === activeBackground && !DOM.background.hidden) return onReady();
+  const entry = getBackground(filename);
+  if (entry.ready) return display(backgroundURL(filename), filename);
+  entry.promise.then(ok => {
+    if (token !== backgroundToken) return;
+    if (ok) return display(backgroundURL(filename), filename);
+    console.warn("找不到背景圖片：", backgroundURL(filename));
+    display(CAMPUS_BACKGROUNDS[backgroundLegacy[filename]] || "", "");
+  });
 }
 
 
@@ -3924,15 +3953,20 @@ function showScene(sceneId, startLine = 0, restore = false) {
 
   DOM.choices.innerHTML = "";
 
-  DOM.nextBtn.hidden = false;
-
-  setBackground(scene.background);
-
-  if (sceneId === "phone") { closeCampus(); openPhone(); return; }
-  if (sceneId === "locations") { closePhone(); openCampus(); return; }
+  DOM.nextBtn.hidden = true;
+  sceneLoading = true;
+  DOM.dialogueText.textContent = "場景載入中…";
+  DOM.speakerName.textContent = "系統";
+  DOM.speakerTag.style.color = "";
   closeCampus();
   closePhone();
-  showLine();
+  setBackground(scene.background, () => {
+    if (currentScreen !== "game" || state.scene !== sceneId) return;
+    sceneLoading = false;
+    if (sceneId === "phone") { openPhone(); return; }
+    if (sceneId === "locations") { openCampus(); return; }
+    showLine();
+  });
 
 }
 
@@ -3986,7 +4020,7 @@ function showLine() {
 
 function nextLine() {
 
-  if (currentScreen !== "game" || phoneDialog?.open || campusDialog?.open) return;
+  if (sceneLoading || currentScreen !== "game" || phoneDialog?.open || campusDialog?.open) return;
 
   if (!DOM.evidencePanel.hidden) return;
 
@@ -4572,6 +4606,7 @@ function init() {
   updateContinueButton();
 
   showScreen("menu");
+  preloadBackgrounds();
 
   console.log(
 
